@@ -6,13 +6,15 @@
 <style>
 :root{--bg:#050508;--p:#0c0d14;--c:#12141e;--t:#f3efe6;--m:#9a9488;--g:#d6b36a;--gb:#f5dca0;--b:rgba(214,179,106,.25)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--t);font-family:Montserrat,sans-serif;padding-bottom:30px}
-header{position:sticky;top:0;z-index:99;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(5,5,8,.9);border-bottom:1px solid var(--b)}
+body{background:var(--bg);color:var(--t);font-family:Montserrat,sans-serif;padding-bottom:30px;overflow-x:hidden}
+header{position:sticky;top:0;z-index:99;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(5,5,8,.92);border-bottom:1px solid var(--b)}
 .mk{width:32px;height:32px;border-radius:50%;border:1px solid var(--g);display:grid;place-items:center;font-family:Cinzel;color:var(--gb)}
-.hero{display:flex;align-items:center;gap:8px;padding:16px 14px;max-width:560px;margin:auto}
-.hero h1{font-family:Cinzel;font-size:24px;line-height:1.1;color:var(--gb)}
-.hero p{font-size:11px;color:var(--m);margin-top:4px}
-.art{width:105px;flex-shrink:0}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px;max-width:560px;margin:auto;position:relative}
+.hero h1{font-family:Cinzel;font-size:25px;line-height:1.1;color:var(--gb)}
+.hero p{font-size:11px;color:var(--m);margin-top:6px;max-width:190px}
+.photo-wrap{width:155px;height:185px;position:relative;flex-shrink:0;border-radius:18px;overflow:hidden;box-shadow:0 0 28px rgba(214,179,106,.28)}
+.photo-wrap img{width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(1.05)}
+.photo-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050508 0%,transparent 35%,transparent 75%,#050508 100%),linear-gradient(0deg,#050508 0%,transparent 30%)}
 .ctl{padding:8px 14px;display:flex;flex-direction:column;gap:8px;max-width:560px;margin:auto}
 .row{display:flex;gap:6px}
 input{flex:1;min-width:0;background:var(--p);border:1px solid var(--b);border-radius:99px;padding:10px;color:var(--t);font:13px Montserrat;outline:none}
@@ -22,34 +24,20 @@ input{flex:1;min-width:0;background:var(--p);border:1px solid var(--b);border-ra
 .chip{flex:0 0 auto;padding:6px 10px;border-radius:99px;border:1px solid var(--b);background:var(--p);color:var(--m);font:11px Montserrat;cursor:pointer}
 .chip.on{background:rgba(214,179,106,.18);border-color:var(--g);color:var(--gb)}
 .map{margin:8px 14px;height:300px;border-radius:18px;overflow:hidden;border:1px solid var(--b);max-width:560px}
-#map{width:100%;height:100%;background:#08090e}
+#map{width:100%;height:100%;background:#0b0d14}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.86) contrast(.95)}
 .st{margin:8px 14px;padding:9px 12px;border-radius:12px;background:rgba(214,179,106,.1);border:1px solid var(--b);color:var(--gb);font-size:12px;display:none}
 .st.on{display:block}
 .p{width:14px;height:14px;border-radius:50%;background:#f5dca0;border:2px solid #0b0c12;box-shadow:0 0 8px #f5dca0}
 .pu{width:18px;height:18px;border-radius:50%;background:#8fd3ff;border:3px solid #071018}
 .pf{width:14px;height:14px;border-radius:50%;background:#ff9f68;border:2px solid #0b0c12}
 </style></head><body>
-<header>
-<div style="display:flex;align-items:center;gap:8px"><div class="mk">L</div>
+<header><div style="display:flex;align-items:center;gap:8px"><div class="mk">L</div>
 <div><b style="font-family:Cinzel;color:var(--gb);font-size:14px">ЛЮМОС</b><br><span style="font-size:8px;color:var(--m)">МАГИЧЕСКИЙ ПРОВОДНИК</span></div></div>
-<button class="btn" id="loc">✨ Люмос</button>
-</header>
+<button class="btn" id="loc">✨ Люмос</button></header>
 <div class="hero"><div><h1>МАГИЯ<br>РЯДОМ</h1><p>Кафе, салоны и тайные места вокруг тебя.</p></div>
-<svg class="art" viewBox="0 0 160 200" fill="none">
-<circle cx="80" cy="86" r="70" fill="#f5dca0" fill-opacity=".12"/>
-<path d="M28 196C36 142 58 128 80 128s44 14 52 68Z" fill="#1a2132" stroke="#d6b36a"/>
-<rect x="72" y="104" width="16" height="26" rx="8" fill="#c59c84"/>
-<path d="M44 80c-6 35 0 70 10 90 6-26 4-56 8-80Z" fill="#3a2816"/>
-<path d="M116 80c6 35 0 70-10 90-6-26-4-56-8-80Z" fill="#3a2816"/>
-<ellipse cx="80" cy="82" rx="23" ry="28" fill="#e8c3a8"/>
-<path d="M54 78c2-30 50-30 52 0-8-14-18-20-26-20s-18 6-26 20Z" fill="#3a2816"/>
-<circle cx="71" cy="84" r="2" fill="#22170e"/><circle cx="89" cy="84" r="2" fill="#22170e"/>
-<path d="M74 96q6 4 12 0" stroke="#8f4c4c" stroke-width="2"/>
-<path d="M112 128l26-42" stroke="#d6b36a" stroke-width="2.5"/>
-<circle cx="139" cy="84" r="9" fill="#f5dca0" fill-opacity=".35"/><circle cx="139" cy="84" r="3.5" fill="#f5dca0"/>
-</svg></div>
-<div class="ctl">
-<div class="row"><input id="adr" placeholder="Город или улица"><button class="btn g" id="go">Найти</button></div>
+<div class="photo-wrap"><img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=500&q=85" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=85'" alt="Волшебница"></div></div>
+<div class="ctl"><div class="row"><input id="adr" placeholder="Город или улица"><button class="btn g" id="go">Найти</button></div>
 <div class="chips" id="ch">
 <button class="chip on" data-c="restaurant">☕ Кафе</button>
 <button class="chip" data-c="hair">🪄 Салоны</button>
@@ -59,18 +47,16 @@ input{flex:1;min-width:0;background:var(--p);border:1px solid var(--b);border-ra
 <div class="st" id="st"></div>
 <div class="map"><div id="map"></div></div>
 <div class="st" id="rb"></div>
-<div class="ctl" style="flex-direction:row;justify-content:space-between">
-<b style="font-family:Cinzel">Волшебные места</b>
-<button class="chip" id="fv">★ Избранное</button>
-</div>
-<div class="ctl" id="lst"><p style="color:var(--m);font-size:13px;text-align:center">Нажми «✨ Люмос».</p></div>
+<div class="ctl" style="flex-direction:row;justify-content:space-between"><b style="font-family:Cinzel">Волшебные места</b>
+<button class="chip" id="fv">★ Избранное</button></div>
+<div class="ctl" id="lst"><p style="color:var(--m);font-size:13px;text-align:center">Нажми «✨ Люмос» или «Найти».</p></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const $=i=>document.getElementById(i);
 let up,um,rl,pm=[],pls=[],fav={},cat='restaurant',only=0;
 try{fav=JSON.parse(localStorage.getItem('mf')||'{}')}catch(e){}
 const map=L.map('map',{zoomControl:0}).setView([55.75,37.61],13);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
 const msg=t=>{const e=$('st');e.textContent=t;e.classList.add('on')};
 const hide=()=>$('st').classList.remove('on');
 const hav=(a,b,c,d)=>{const r=Math.PI/180,R=6371e3,x=(c-a)*r,y=(d-b)*r,z=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.atan2(Math.sqrt(z),Math.sqrt(1-z))};
@@ -80,11 +66,12 @@ function pin(la,lo,cl){return L.marker([la,lo],{icon:L.divIcon({html:'<div class
 function setU(la,lo){up={lat:la,lon:lo};if(um)map.removeLayer(um);um=pin(la,lo,'pu');map.flyTo([la,lo],15)}
 function geo(){if(!navigator.geolocation)return msg('Нет GPS');msg('Ищу GPS...');navigator.geolocation.getCurrentPosition(p=>{hide();setU(p.coords.latitude,p.coords.longitude);load()},()=>msg('Разреши GPS или введи адрес'),{enableHighAccuracy:1,timeout:12000})}
 function addr(){const q=$('adr').value.trim();if(!q)return msg('Введи адрес');msg('Ищу адрес...');fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=ru&q='+encodeURIComponent(q)).then(r=>r.json()).then(d=>{if(!d.length)return msg('Не найдено');hide();setU(+d[0].lat,+d[0].lon);load()}).catch(()=>msg('Нет сети'))}
-const op=q=>fetch('https://overpass-api.de/api/interpreter',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)}).then(x=>x.json()).catch(()=>fetch('https://overpass.kumi.systems/api/interpreter',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)}).then(x=>x.json()));
+const OV=['https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+async function op(q){for(const u of OV){try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)});if(r.ok)return await r.json()}catch(e){}}throw e}
 function load(){if(!up)return msg('Нажми Люмос или введи адрес');if(rl){map.removeLayer(rl);rl=null}$('rb').classList.remove('on');pm.forEach(m=>map.removeLayer(m));pm=[];$('lst').innerHTML='<p style="color:var(--m);text-align:center">Ищу места... ⏳</p>';msg('Смотрю вокруг...');
-const r=2000,la=up.lat,lo=up.lon,F={restaurant:'["amenity"~"restaurant|cafe|bar|pub|fast_food"]',hair:'["shop"~"hairdresser|beauty|barber"]',shop:'["shop"~"supermarket|bakery|books|convenience"]'};
-const q=cat=='all'?'[out:json][timeout:20];(nwr'+F.restaurant+'(around:'+r+','+la+','+lo+');nwr'+F.hair+'(around:'+r+','+la+','+lo+');nwr'+F.shop+'(around:'+r+','+la+','+lo+'););out center 35;':'[out:json][timeout:20];nwr'+F[cat]+'(around:'+r+','+la+','+lo+');out center 35;';
-op(q).then(d=>{hide();const s=new Set(),arr=[];(d.elements||[]).forEach(e=>{const a=e.lat??e.center?.lat,b=e.lon??e.center?.lon;if(a==null||b==null)return;const id=e.type+e.id,t=e.tags||{};if(s.has(id))return;s.add(id);arr.push({id,n:t.name||t['name:ru']||'Место',lat:a,lon:b,d:hav(la,lo,a,b),c:t.amenity||t.shop||'Место'})});arr.sort((a,b)=>a.d-b.d);pls=arr.slice(0,35);draw()}).catch(()=>{hide();msg('Карта не ответила. Включи VPN и попробуй ещё раз')})}
+const r=2500,la=up.lat,lo=up.lon,F={restaurant:'["amenity"~"restaurant|cafe|bar|pub|fast_food"]',hair:'["shop"~"hairdresser|beauty|barber"]',shop:'["shop"~"supermarket|bakery|books|convenience"]'};
+const q=cat=='all'?'[out:json][timeout:25];(nwr'+F.restaurant+'(around:'+r+','+la+','+lo+');nwr'+F.hair+'(around:'+r+','+la+','+lo+');nwr'+F.shop+'(around:'+r+','+la+','+lo+'););out center 40;':'[out:json][timeout:25];nwr'+F[cat]+'(around:'+r+','+la+','+lo+');out center 40;';
+op(q).then(d=>{hide();const s=new Set(),arr=[];(d.elements||[]).forEach(e=>{const a=e.lat??e.center?.lat,b=e.lon??e.center?.lon;if(a==null||b==null)return;const id=e.type+e.id,t=e.tags||{};if(s.has(id))return;s.add(id);arr.push({id,n:t.name||t['name:ru']||'Место',lat:a,lon:b,d:hav(la,lo,a,b),c:t.amenity||t.shop||'Место'})});arr.sort((a,b)=>a.d-b.d);pls=arr.slice(0,35);draw()}).catch(()=>{hide();msg('Серверы поиска не ответили. Попробуй ещё раз.')})}
 function draw(){pm.forEach(m=>map.removeLayer(m));pm=[];let list=only?pls.filter(p=>fav[p.id]):pls;list.forEach(p=>{const m=pin(p.lat,p.lon,fav[p.id]?'pf':'p');m.on('click',()=>map.flyTo([p.lat,p.lon],16));pm.push(m)});if(!list.length){$('lst').innerHTML='<p style="color:var(--m);text-align:center">'+(only?'Избранное пусто':'Ничего рядом')+'</p>';return}
 $('lst').innerHTML=list.map(p=>`<div style="background:var(--c);border:1px solid var(--b);border-radius:14px;padding:11px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px"><div style="min-width:0"><div style="font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.n)}</div><div style="font-size:11px;color:var(--m);margin-top:4px">📍 ${fmt(p.d)} · ${esc(p.c)}</div></div><div style="display:flex;flex-direction:column;gap:5px"><button onclick="tf('${p.id}')" style="width:30px;height:30px;border-radius:50%;border:1px solid var(--b);background:none;color:${fav[p.id]?'#f5dca0':'#9a9488'}">${fav[p.id]?'★':'☆'}</button><button onclick="rt('${p.id}')" style="padding:4px 9px;border-radius:99px;border:1px solid var(--g);background:rgba(214,179,106,.12);color:var(--gb);font-size:11px">Тропа</button></div></div>`).join('')}
 window.tf=id=>{if(fav[id])delete fav[id];else fav[id]=1;localStorage.setItem('mf',JSON.stringify(fav));draw()};
