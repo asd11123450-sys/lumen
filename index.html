@@ -1,55 +1,73 @@
 <!DOCTYPE html><html lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ИИСУС ХРИСТОС — Свет Миру</title>
+<title>LUX MUNDI — Иисус Христос</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#030201;--card:rgba(18,10,4,.84);--t:#fff6e5;--m:#bda282;--g:#ffae33;--gb:#ffe4a8;--or:#ff6200;--b:rgba(255,174,51,.26)}
+:root{--bg:#030201;--card:rgba(18,10,4,.85);--t:#fff6e5;--m:#c2a684;--g:#ffae33;--gb:#ffe4a8;--or:#ff6200;--b:rgba(255,174,51,.26)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--t);font-family:Montserrat,sans-serif;overflow-x:hidden;line-height:1.55;
-background-image:radial-gradient(circle at 50% 6%,rgba(255,98,0,.18),transparent 40%),radial-gradient(circle at 8% 60%,rgba(255,174,51,.08),transparent 45%)}
+body{background:var(--bg);color:var(--t);font-family:Montserrat,sans-serif;overflow-x:hidden;line-height:1.55;background-image:radial-gradient(circle at 50% 6%,rgba(255,98,0,.2),transparent 42%),radial-gradient(circle at 10% 62%,rgba(255,174,51,.09),transparent 45%)}
 #bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--or),var(--gb),#fff);z-index:999;box-shadow:0 0 14px var(--g)}
+#dust{position:fixed;inset:0;z-index:1;pointer-events:none}
 .wrap{position:relative;z-index:2;max-width:640px;margin:auto;padding-bottom:64px}
 header{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(3,2,1,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--b)}
 .logo{font-family:Cinzel,serif;color:var(--gb);letter-spacing:.18em;font-size:14px;text-shadow:0 0 12px var(--or)}
-.hero{position:relative;padding:20px 14px 26px;text-align:center;overflow:hidden}
-.rays{position:absolute;inset:-45%;background:conic-gradient(from 0deg,transparent 0deg,rgba(255,174,51,.11) 14deg,transparent 28deg,transparent 55deg,rgba(255,98,0,.09) 70deg,transparent 85deg);animation:spin 36s linear infinite;pointer-events:none}
+.hero{position:relative;padding:16px 14px 20px;text-align:center;overflow:hidden}
+.rays{position:absolute;inset:-45%;background:conic-gradient(from 0deg,transparent 0deg,rgba(255,174,51,.12) 14deg,transparent 28deg,transparent 55deg,rgba(255,98,0,.1) 70deg,transparent 85deg);animation:spin 36s linear infinite;pointer-events:none}
 @keyframes spin{to{transform:rotate(360deg)}}
-.kicker{font-size:10px;letter-spacing:.28em;color:var(--g);text-transform:uppercase;margin-bottom:6px;position:relative}
-h1{font-family:Cinzel,serif;font-size:clamp(32px,9.5vw,48px);line-height:1.04;background:linear-gradient(180deg,#fff 10%,var(--gb) 55%,var(--or) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,110,0,.35));position:relative}
+.kicker{font-size:10px;letter-spacing:.28em;color:var(--g);text-transform:uppercase;margin-bottom:4px;position:relative}
+h1{font-family:Cinzel,serif;font-size:clamp(30px,9vw,44px);line-height:1.04;background:linear-gradient(180deg,#fff 12%,var(--gb) 56%,var(--or) 96%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(255,110,0,.35));position:relative}
 .sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--m);margin-top:4px;position:relative}
-.monument{width:270px;height:350px;margin:18px auto 8px;position:relative;border-radius:140px 140px 22px 22px;overflow:hidden;border:1.5px solid var(--gb);background:#0a0502;box-shadow:0 0 46px rgba(255,98,0,.28),0 24px 50px rgba(0,0,0,.85),inset 0 0 30px rgba(0,0,0,.8);transition:transform .18s ease-out;will-change:transform}
-.monument img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:contrast(1.1) sepia(.12) saturate(.9);transition:transform 9s ease}
-.monument:hover img{transform:scale(1.06)}
-.monument::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 34%,rgba(255,228,168,.24),transparent 52%),linear-gradient(0deg,#030201 3%,transparent 42%)}
-.halo{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:112px;height:112px;border:1.5px solid var(--gb);border-radius:50%;box-shadow:0 0 24px var(--gb),inset 0 0 16px var(--gb);animation:pulse 3.4s ease-in-out infinite;z-index:2;pointer-events:none}
-@keyframes pulse{50%{transform:translateX(-50%) scale(1.06);opacity:.68}}
+.stage{position:relative;width:270px;height:330px;margin:14px auto 6px;perspective:1000px;touch-action:pan-y;cursor:grab;user-select:none}
+.stage:active{cursor:grabbing}
+.turntable{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:turn180 9s ease-in-out infinite alternate;will-change:transform}
+@keyframes turn180{0%{transform:rotateY(-88deg) rotateX(4deg) scale(.94)}50%{transform:rotateY(0deg) rotateX(0deg) scale(1)}100%{transform:rotateY(88deg) rotateX(-4deg) scale(.94)}}
+.layer{position:absolute;inset:0;border-radius:130px 130px 22px 22px;overflow:hidden;border:1px solid rgba(255,228,168,.45);background:#080402;backface-visibility:hidden}
+.layer img{width:100%;height:100%;object-fit:cover;object-position:50% 16%;filter:contrast(1.16) saturate(.85) sepia(.12);-webkit-mask-image:radial-gradient(ellipse 72% 78% at 50% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 72% 78% at 50% 45%,#000 55%,transparent 100%)}
+.l1{transform:translateZ(-44px);opacity:.35;filter:blur(4px) brightness(.6)}
+.l2{transform:translateZ(-22px);opacity:.6;filter:blur(2px) brightness(.8)}
+.l3{transform:translateZ(0px);opacity:1;box-shadow:0 0 42px rgba(255,98,0,.28),inset 0 0 26px rgba(0,0,0,.75)}
+.l4{transform:translateZ(22px);opacity:.45;mix-blend-mode:screen;filter:brightness(1.45) contrast(1.25)}
+.l5{transform:translateZ(42px);opacity:.28;mix-blend-mode:screen;filter:brightness(1.8) contrast(1.4)}
+.l3::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,240,200,.34) 50%,transparent 68%);background-size:260% 100%;animation:shine 4.6s linear infinite}
+@keyframes shine{0%{background-position:180% 0}100%{background-position:-80% 0}}
+.halo3d{position:absolute;top:14px;left:50%;width:112px;height:112px;margin-left:-56px;border:2px solid var(--gb);border-radius:50%;box-shadow:0 0 26px var(--gb),inset 0 0 18px var(--g);transform:translateZ(48px);animation:haloP 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes haloP{50%{opacity:.6;transform:translateZ(48px) scale(1.06)}}
+.stage-info{font-size:11px;color:var(--g);letter-spacing:.08em;margin-top:2px}
 .cap{font-size:11px;color:var(--m);font-family:'Cormorant Garamond',serif;font-style:italic}
-#dust{position:fixed;inset:0;z-index:1;pointer-events:none}
+.img-btn{display:inline-block;margin-top:8px;padding:7px 13px;border-radius:99px;border:1px solid var(--b);background:rgba(255,174,51,.1);color:var(--gb);font:600 11px Montserrat;cursor:pointer}
 .reveal{opacity:0;transform:translateY(24px);transition:all .8s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
-h2{font-family:Cinzel,serif;font-size:20px;color:var(--gb);text-align:center;margin:30px 14px 12px;letter-spacing:.08em;text-shadow:0 0 14px rgba(255,98,0,.38)}
+h2{font-family:Cinzel,serif;font-size:20px;color:var(--gb);text-align:center;margin:28px 14px 12px;letter-spacing:.07em;text-shadow:0 0 14px rgba(255,98,0,.36)}
 .box{margin:0 14px 12px;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--b);backdrop-filter:blur(8px)}
-select,textarea{width:100%;background:#0b0603;color:var(--t);border:1px solid var(--b);border-radius:12px;padding:10px;font:13px Montserrat;outline:none;margin-bottom:8px}
-.verses{max-height:290px;overflow-y:auto;padding-right:4px}
-.verses p{font-family:'Cormorant Garamond',serif;font-size:17.5px;line-height:1.5;padding:6px 8px;border-radius:8px;cursor:pointer;transition:.2s;border-left:2px solid transparent}
-.verses p:hover,.verses p.sel{background:rgba(255,174,51,.1);border-left-color:var(--g);color:var(--gb)}
-.vnum{color:var(--g);font-family:Montserrat;font-size:11px;margin-right:6px;font-weight:600}
-.btn{display:inline-block;padding:10px 16px;border-radius:99px;border:0;background:linear-gradient(135deg,var(--gb),var(--g),var(--or));color:#160900;font:700 12px Montserrat;cursor:pointer;box-shadow:0 4px 18px rgba(255,98,0,.34);margin:4px 4px 0 0}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+select,textarea{background:#0b0603;color:var(--t);border:1px solid var(--b);border-radius:10px;padding:9px;font:12.5px Montserrat;outline:none}
+select{flex:1;min-width:95px}
+textarea{width:100%;margin:8px 0}
+.verses{max-height:270px;overflow-y:auto;padding-right:4px}
+.verses p{font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.48;padding:7px 8px;border-radius:8px;border-left:2px solid transparent;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.verses p:hover,.verses p.sel{background:rgba(255,174,51,.11);border-left-color:var(--g);color:var(--gb)}
+.vnum{color:var(--g);font:600 11px Montserrat;margin-right:5px}
+.star{color:var(--g);font-size:14px;opacity:.55}.star.on{opacity:1;text-shadow:0 0 8px var(--g)}
+.btn{display:inline-block;padding:9px 14px;border-radius:99px;border:0;background:linear-gradient(135deg,var(--gb),var(--g),var(--or));color:#160900;font:700 11.5px Montserrat;cursor:pointer;box-shadow:0 4px 16px rgba(255,98,0,.32)}
 .btn.ghost{background:#140b05;color:var(--gb);border:1px solid var(--b);box-shadow:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
 .card{background:var(--card);border:1px solid var(--b);border-radius:16px;padding:13px;cursor:pointer;transition:.25s}
-.card:active{transform:scale(.97)}
 .card.open{grid-column:1/-1;border-color:var(--g);box-shadow:0 0 22px rgba(255,98,0,.25)}
 .card h3{font-family:Cinzel,serif;font-size:13.5px;color:var(--gb);margin-bottom:4px}
 .card p{font-size:11px;color:var(--m)}
 .card .more{display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--b);font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--t)}
 .card.open .more{display:block}
-.step{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,174,51,.12);font-size:13px}
+.tl{padding:0 18px;position:relative}
+.tl::before{content:"";position:absolute;left:24px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--gb),var(--or),transparent);box-shadow:0 0 10px var(--or)}
+.ev{position:relative;padding:0 0 18px 28px}
+.ev::before{content:"";position:absolute;left:-4px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--gb);box-shadow:0 0 12px var(--or);border:2px solid #140800}
+.ev b{font-family:Cinzel,serif;color:var(--gb);font-size:13.5px;display:block}
+.ev span{font-size:12px;color:var(--m)}
+.step{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,174,51,.12);font-size:12.5px}
 .step input{width:18px;height:18px;accent-color:var(--g)}
-.preach-card{padding:20px 16px;border-radius:18px;background:radial-gradient(circle at 50% 0%,rgba(255,174,51,.2),rgba(14,8,3,.95));border:1px solid var(--gb);text-align:center;margin-bottom:10px}
-.preach-card q{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--gb);margin:8px 0}
-.preach-card small{color:var(--g);letter-spacing:.12em;font-size:10.5px}
+.prog{height:6px;border-radius:99px;background:#1b1007;overflow:hidden;margin-bottom:10px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--or),var(--gb));transition:width .35s}
 footer{text-align:center;padding:26px 14px;font-size:11px;color:var(--m);border-top:1px solid var(--b)}
 </style></head><body>
 <canvas id="dust"></canvas><div id="bar"></div>
@@ -59,83 +77,99 @@ footer{text-align:center;padding:26px 14px;font-size:11px;color:var(--m);border-
 <div class="kicker">— Иисус Христос · Путь · Истина · Жизнь —</div>
 <h1>СВЕТ<br>МИРУ</h1>
 <p class="sub">«Аз есмь путь и истина и жизнь» (Ин. 14:6)</p>
-<div class="monument" id="mon">
-<div class="halo"></div>
-<img id="heroImg" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Ivan_Kramskoi_-_Christ_in_the_Desert_-_Google_Art_Project.jpg/800px-Ivan_Kramskoi_-_Christ_in_the_Desert_-_Google_Art_Project.jpg" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Carl_Bloch_-_Christ_in_Gethsemane.jpg/800px-Carl_Bloch_-_Christ_in_Gethsemane.jpg'" alt="Иисус Христос">
-</div>
-<p class="cap">Христос в пустыне · И. Н. Крамской, 1872</p>
+<div class="stage" id="stage"><div class="turntable" id="turn">
+<div class="layer l1"><img class="jimg" src="jesus.jpg" alt="Иисус"></div>
+<div class="layer l2"><img class="jimg" src="jesus.jpg" alt="Иисус"></div>
+<div class="layer l3"><img class="jimg" src="jesus.jpg" alt="Иисус"></div>
+<div class="layer l4"><img class="jimg" src="jesus.jpg" alt="Иисус"></div>
+<div class="layer l5"><img class="jimg" src="jesus.jpg" alt="Иисус"></div>
+<div class="halo3d"></div>
+</div></div>
+<div class="stage-info">Авто-поворот 180° · можно крутить пальцем</div>
+<p class="cap">Иисус Христос в терновом венце</p>
+<label class="img-btn">📷 Выбрать фото с телефона<input type="file" id="pick" accept="image/*" hidden></label>
 </section>
-
-<h2 class="reveal">Священное Писание — Чтение и Изучение</h2>
+<h2 class="reveal">Священное Писание — Изучение</h2>
 <div class="box reveal">
-<div style="display:flex;gap:6px;margin-bottom:8px">
-<select id="bookSel" style="flex:1"></select>
-<select id="chSel" style="width:90px"></select>
+<div class="tools">
+<select id="bookSel"></select>
+<button class="btn ghost" id="fMinus">A−</button>
+<button class="btn ghost" id="fPlus">A+</button>
 </div>
 <div class="verses" id="vList"></div>
+<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
 <button class="btn" id="loadOnline">🌐 Загрузить главу из сети</button>
-<button class="btn ghost" id="prevCh">← Пред.</button>
-<button class="btn ghost" id="nextCh">След. →</button>
-<p id="bMsg" style="font-size:11px;color:var(--g);margin-top:6px"></p>
+<button class="btn ghost" id="favOnly">★ Только избранные</button>
 </div>
-<h2 class="reveal">Духовный рост и личные размышления</h2>
-<div class="box reveal">
-<div style="font-size:12px;color:var(--m);margin-bottom:8px">Отмечай шаги роста — прогресс сохраняется на телефоне:</div>
-<div id="steps"></div>
-<textarea id="note" rows="3" placeholder="Напиши свой стих или размышление к выбранному месту Писания..."></textarea>
-<button class="btn" id="saveNote">💾 Сохранить размышление</button>
+<p id="bMsg" style="font-size:11px;color:var(--g);margin-top:6px"></p>
 </div>
 
 <h2 class="reveal">Понятия Библии</h2>
 <div class="grid">
-<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Благодать</h3><p>Незаслуженный дар Бога</p><div class="more">«Благодатию вы спасены чрез веру» (Еф. 2:8). Спасение дано по любви Бога.</div></div>
-<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Агапэ</h3><p>Жертвенная любовь</p><div class="more">«Бог есть любовь» (1 Ин. 4:8). Любить — отдавать себя другому.</div></div>
-<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Вера</h3><p>Доверие Богу</p><div class="more">«Вера есть осуществление ожидаемого и уверенность в невидимом» (Евр. 11:1).</div></div>
-<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Покаяние</h3><p>Перемена сердца</p><div class="more">Поворот от тьмы к свету, новая жизнь с Богом.</div></div>
-<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Свет</h3><p>Победа над тьмой</p><div class="more">«Я свет миру» (Ин. 8:12). Кто идёт за Христом, не ходит во тьме.</div></div>
-<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Воскресение</h3><p>Надежда вечности</p><div class="more">«Я есмь воскресение и жизнь» (Ин. 11:25). Смерть побеждена.</div></div>
+<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Благодать</h3><p>Незаслуженный дар Бога</p><div class="more">«Благодатию вы спасены чрез веру» (Еф. 2:8).</div></div>
+<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Агапэ</h3><p>Жертвенная любовь</p><div class="more">«Бог есть любовь» (1 Ин. 4:8). Любить — отдавать себя.</div></div>
+<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Вера</h3><p>Доверие Богу</p><div class="more">«Вера есть осуществление ожидаемого» (Евр. 11:1).</div></div>
+<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Покаяние</h3><p>Перемена сердца</p><div class="more">Поворот от тьмы к свету и новая жизнь.</div></div>
+<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Свет</h3><p>Победа над тьмой</p><div class="more">«Я свет миру» (Ин. 8:12).</div></div>
+<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Воскресение</h3><p>Надежда вечности</p><div class="more">«Я есмь воскресение и жизнь» (Ин. 11:25).</div></div>
 </div>
-<h2 class="reveal">Проповедь Евангелия — Поделиться Христом</h2>
+
+<h2 class="reveal">Путь Христа</h2>
+<div class="tl reveal">
+<div class="ev"><b>Рождество</b><span>Воплощение Бога в Вифлееме</span></div>
+<div class="ev"><b>Крещение</b><span>Начало служения на Иордане</span></div>
+<div class="ev"><b>Нагорная проповедь</b><span>Заповеди блаженств и любовь</span></div>
+<div class="ev"><b>Голгофа</b><span>Крестная жертва за мир</span></div>
+<div class="ev"><b>Воскресение</b><span>Пустая гробница и надежда</span></div>
+</div>
+
+<h2 class="reveal">Духовный рост</h2>
 <div class="box reveal">
-<div class="preach-card">
-<small>СВЕТ МИРУ · СЛОВО О ХРИСТЕ</small>
-<q id="pQuote">«Ибо так возлюбил Бог мир, что отдал Сына Своего Единородного»</q>
-<small id="pRef">Ин. 3:16</small>
+<div class="prog"><i id="pbar"></i></div>
+<div id="steps"></div>
+<textarea id="note" rows="2" placeholder="Личные размышления..."></textarea>
+<button class="btn" id="saveNote">💾 Сохранить</button>
 </div>
-<p style="font-size:12px;color:var(--m);margin-bottom:8px">Выбери стих в Библии выше или нажми кнопку — сайт соберёт готовую карточку проповеди.</p>
-<button class="btn" id="genCard">🕊 Собрать проповедь</button>
-<button class="btn" id="copyCard">📋 Копировать</button>
-<button class="btn ghost" id="shareCard">📤 Поделиться</button>
-</div>
-<footer>✦ ИИСУС ХРИСТОС — СВЕТ МИРУ ✦<br>«Придите ко Мне все труждающиеся и обременённые, и Я успокою вас» (Мф. 11:28)</footer>
+<footer>✦ ИИСУС ХРИСТОС — СВЕТ МИРУ ✦<br>«Придите ко Мне все труждающиеся» (Мф. 11:28)</footer>
 </div>
 <script>
 const $=i=>document.getElementById(i);
 const BIBLE={
-"Ин. 1":{"1":"В начале было Слово, и Слово было у Бога, и Слово было Бог.","4":"В Нём была жизнь, и жизнь была свет человеков.","5":"И свет во тьме светит, и тьма не объяла его.","14":"И Слово стало плотию, и обитало с нами, полное благодати и истины; и мы видели славу Его, славу, как Единородного от Отца.","29":"На другой день видит Иоанн идущего к нему Иисуса и говорит: вот Агнец Божий, Который берёт на Себя грех мира."},
+"Ин. 1":{"1":"В начале было Слово, и Слово было у Бога, и Слово было Бог.","4":"В Нём была жизнь, и жизнь была свет человеков.","5":"И свет во тьме светит, и тьма не объяла его.","14":"И Слово стало плотию, и обитало с нами, полное благодати и истины.","29":"Вот Агнец Божий, Который берёт на Себя грех мира."},
 "Ин. 3":{"16":"Ибо так возлюбил Бог мир, что отдал Сына Своего Единородного, дабы всякий верующий в Него не погиб, но имел жизнь вечную.","17":"Ибо не послал Бог Сына Своего в мир, чтобы судить мир, но чтобы мир спасён был чрез Него."},
-"Мф. 5":{"3":"Блаженны нищие духом, ибо их есть Царство Небесное.","4":"Блаженны плачущие, ибо они утешатся.","5":"Блаженны кроткие, ибо они наследуют землю.","6":"Блаженны алчущие и жаждущие правды, ибо они насытятся.","7":"Блаженны милостивые, ибо они помилованы будут.","8":"Блаженны чистые сердцем, ибо они Бога узрят.","9":"Блаженны миротворцы, ибо они будут наречены сынами Божиими.","14":"Вы — свет мира. Не может укрыться город, стоящий на верху горы.","44":"А Я говорю вам: любите врагов ваших, благословляйте проклинающих вас, благотворите ненавидящим вас и молитесь за обижающих вас."},
-"Ин. 14":{"1":"Да не смущается сердце ваше; веруйте в Бога, и в Меня веруйте.","6":"Иисус сказал ему: Я есмь путь и истина и жизнь; никто не приходит к Отцу, как только через Меня.","27":"Мир оставляю вам, мир Мой даю вам; не так, как мир даёт, Я даю вам. Да не смущается сердце ваше и да не устрашается."},
-"Пс. 22":{"1":"Господь — Пастырь мой; я ни в чём не буду нуждаться.","2":"Он покоит меня на злачных пажитях и водит меня к водам тихим.","3":"Подкрепляет душу мою, направляет меня на стези правды ради имени Своего.","4":"Если я пойду и долиною смертной тени, не убоюсь зла, потому что Ты со мной."}
+"Мф. 5":{"3":"Блаженны нищие духом, ибо их есть Царство Небесное.","4":"Блаженны плачущие, ибо они утешатся.","5":"Блаженны кроткие, ибо они наследуют землю.","6":"Блаженны алчущие и жаждущие правды, ибо они насытятся.","7":"Блаженны милостивые, ибо они помилованы будут.","8":"Блаженны чистые сердцем, ибо они Бога узрят.","14":"Вы — свет мира. Не может укрыться город, стоящий на верху горы.","44":"А Я говорю вам: любите врагов ваших, благословляйте проклинающих вас."},
+"Ин. 14":{"1":"Да не смущается сердце ваше; веруйте в Бога, и в Меня веруйте.","6":"Иисус сказал ему: Я есмь путь и истина и жизнь; никто не приходит к Отцу, как только через Меня.","27":"Мир оставляю вам, мир Мой даю вам."},
+"Пс. 22":{"1":"Господь — Пастырь мой; я ни в чём не буду нуждаться.","2":"Он покоит меня на злачных пажитях и водит меня к водам тихим.","3":"Подкрепляет душу мою, направляет меня на стези правды ради имени Своего.","4":"Если я пойду и долиною смертной тени, не убоюсь зла, потому что Ты со мной."},
+"1 Кор. 13":{"4":"Любовь долготерпит, милосердствует, любовь не завидует, любовь не превозносится, не гордится.","13":"А теперь пребывают сии три: вера, надежда, любовь; но любовь из них больше."}
 };
-const BOOKS=["Ин. 1","Ин. 3","Мф. 5","Ин. 14","Пс. 22"];
-BOOKS.forEach(b=>{const o=document.createElement('option');o.value=b;o.textContent=b;$('bookSel').appendChild(o)});
-const o1=document.createElement('option');o1.textContent='Глава 1';$('chSel').appendChild(o1);
-let selVerse="«Ибо так возлюбил Бог мир, что отдал Сына Своего Единородного» — Ин. 3:16";
-function renderBible(){const b=$('bookSel').value,v=BIBLE[b]||{};$('vList').innerHTML=Object.entries(v).map(([n,t])=>`<p onclick="pickVerse(this,'${b}:${n}','${t.replace(/'/g,"\\'")}')"><span class="vnum">${n}</span>${t}</p>`).join('');$('bMsg').textContent='Встроенный Синодальный отрывок · нажми на стих, чтобы выбрать для проповеди';}
-window.pickVerse=(el,ref,text)=>{document.querySelectorAll('.verses p').forEach(p=>p.classList.remove('sel'));el.classList.add('sel');selVerse='«'+text+'» — '+ref;$('pQuote').textContent='«'+text+'»';$('pRef').textContent=ref;};
-$('bookSel').onchange=renderBible;renderBible();
-$('loadOnline').onclick=async()=>{$('bMsg').textContent='Загружаю главу из сети...';const map={'Ин. 1':[43,1],'Ин. 3':[43,3],'Мф. 5':[40,5],'Ин. 14':[43,14],'Пс. 22':[19,22]};const m=map[$('bookSel').value];try{const r=await fetch(`https://bolls.life/get-text/RST/${m[0]}/${m[1]}/`);const d=await r.json();$('vList').innerHTML=d.map(x=>`<p onclick="pickVerse(this,'${$('bookSel').value}:${x.verse}','${x.text.replace(/'/g,"\\'")}')"><span class="vnum">${x.verse}</span>${x.text}</p>`).join('');$('bMsg').textContent='Загружено из полной Библии (RST)';}catch(e){$('bMsg').textContent='Нет сети — показан встроенный отрывок';renderBible();}};
-const STEPS=['Молитва утром и вечером','Прочитать главу Евангелия','Сделать доброе дело ближнему','Простить обиду','Поблагодарить Бога за 3 вещи','Поделиться верой с другом','Помочь нуждающемуся'];
-let done=JSON.parse(localStorage.getItem('lumen_steps')||'[]');$('steps').innerHTML=STEPS.map((s,i)=>`<label class="step"><input type="checkbox" ${done[i]?'checked':''} onchange="tickStep(${i},this.checked)"><span>${s}</span></label>`).join('');
-window.tickStep=(i,v)=>{done[i]=v;localStorage.setItem('lumen_steps',JSON.stringify(done))};
-$('note').value=localStorage.getItem('lumen_note')||'';$('saveNote').onclick=()=>{localStorage.setItem('lumen_note',$('note').value);$('saveNote').textContent='✓ Сохранено';setTimeout(()=>$('saveNote').textContent='💾 Сохранить размышление',1500)};
-$('genCard').onclick=()=>{$('pQuote').textContent=selVerse.split(' — ')[0];$('pRef').textContent=(selVerse.split(' — ')[1]||'Ин. 14:6');};
-$('copyCard').onclick=()=>{const txt=$('pQuote').textContent+' ('+$('pRef').textContent+') — Свет Миру';navigator.clipboard?.writeText(txt);$('copyCard').textContent='✓ Скопировано';setTimeout(()=>$('copyCard').textContent='📋 Копировать',1400)};
-$('shareCard').onclick=()=>{const txt='Свет Миру: '+$('pQuote').textContent+' ('+$('pRef').textContent+')';if(navigator.share)navigator.share({title:'Свет Миру',text:txt}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')};
-// 3D-наклон монумента и искры
-const mon=$('mon');addEventListener('pointermove',e=>{if(e.pointerType==='mouse')return;const r=mon.getBoundingClientRect();const x=(e.clientX-(r.left+r.width/2))/r.width;const y=(e.clientY-(r.top+r.height/2))/r.height;mon.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*8}deg)`});addEventListener('pointerup',()=>{mon.style.transform='none'});
-const dc=$('dust'),dx=dc.getContext('2d');let dw,dh,ds=[];function rsz(){dw=dc.width=innerWidth;dh=dc.height=innerHeight}rsz();addEventListener('resize',rsz);for(let i=0;i<46;i++)ds.push({x:Math.random()*dw,y:Math.random()*dh,r:Math.random()*1.6+.4,vy:-Math.random()*.35-.08,a:Math.random()*.55+.15});(function loop(){dx.clearRect(0,0,dw,dh);ds.forEach(p=>{p.y+=p.vy;if(p.y<0){p.y=dh;p.x=Math.random()*dw}dx.beginPath();dx.arc(p.x,p.y,p.r,0,7);dx.fillStyle='rgba(255,196,90,'+p.a+')';dx.fill()});requestAnimationFrame(loop)})();
+let favs=JSON.parse(localStorage.getItem('lm_fav')||'[]'),onlyFav=false,fsz=18;
+Object.keys(BIBLE).forEach(b=>{const o=document.createElement('option');o.value=b;o.textContent=b;$('bookSel').appendChild(o)});
+function renderBible(){const b=$('bookSel').value,v=BIBLE[b]||{};let ent=Object.entries(v);if(onlyFav)ent=ent.filter(([n])=>favs.includes(b+':'+n));
+$('vList').innerHTML=ent.map(([n,t])=>`<p onclick="pickV(this)" style="font-size:${fsz}px"><span><span class="vnum">${n}</span>${t}</span><span class="star ${favs.includes(b+':'+n)?'on':''}" onclick="event.stopPropagation();togFav('${b}:${n}')">★</span></p>`).join('');$('bMsg').textContent='Встроенный Синодальный текст · нажми ★, чтобы сохранить стих';}
+window.pickV=el=>{document.querySelectorAll('.verses p').forEach(p=>p.classList.remove('sel'));el.classList.add('sel')};
+window.togFav=k=>{favs.includes(k)?favs=favs.filter(x=>x!==k):favs.push(k);localStorage.setItem('lm_fav',JSON.stringify(favs));renderBible()};
+$('bookSel').onchange=renderBible;$('favOnly').onclick=()=>{onlyFav=!onlyFav;$('favOnly').textContent=onlyFav?'★ Все стихи':'★ Только избранные';renderBible()};
+$('fPlus').onclick=()=>{fsz=Math.min(24,fsz+2);renderBible()};$('fMinus').onclick=()=>{fsz=Math.max(14,fsz-2);renderBible()};renderBible();
+$('loadOnline').onclick=async()=>{const map={'Ин. 1':[43,1],'Ин. 3':[43,3],'Мф. 5':[40,5],'Ин. 14':[43,14],'Пс. 22':[19,22],'1 Кор. 13':[53,13]};const m=map[$('bookSel').value];if(!m)return;$('bMsg').textContent='Загружаю...';try{const r=await fetch(`https://bolls.life/get-text/RST/${m[0]}/${m[1]}/`);const d=await r.json();$('vList').innerHTML=d.slice(0,40).map(x=>`<p onclick="pickV(this)" style="font-size:${fsz}px"><span><span class="vnum">${x.verse}</span>${x.text}</span></p>`).join('');$('bMsg').textContent='Загружено из полной Библии (RST)';}catch(e){$('bMsg').textContent='Нет сети — оставлен встроенный текст';}};
+const STEPS=['Молитва утром и вечером','Прочитать главу Евангелия','Сделать доброе дело','Простить обиду','Поблагодарить Бога за 3 вещи','Помочь нуждающемуся'];
+let done=JSON.parse(localStorage.getItem('lm_steps')||'[]');
+function updSteps(){$('steps').innerHTML=STEPS.map((s,i)=>`<label class="step"><input type="checkbox" ${done[i]?'checked':''} onchange="tk(${i},this.checked)"><span>${s}</span></label>`).join('');const p=Math.round(done.filter(Boolean).length/STEPS.length*100);$('pbar').style.width=p+'%'}
+window.tk=(i,v)=>{done[i]=v;localStorage.setItem('lm_steps',JSON.stringify(done));updSteps()};updSteps();
+$('note').value=localStorage.getItem('lm_note')||'';$('saveNote').onclick=()=>{localStorage.setItem('lm_note',$('note').value);$('saveNote').textContent='✓ Сохранено';setTimeout(()=>$('saveNote').textContent='💾 Сохранить',1400)};
+// 3D поворот пальцем + возврат к авто 180°
+const turn=$('turn'),stage=$('stage');let dr=false,sx=0,base=0,manual=0,lastT=0;
+stage.addEventListener('pointerdown',e=>{dr=true;sx=e.clientX;manual=1;turn.style.animation='none';lastT=performance.now()});
+addEventListener('pointermove',e=>{if(!dr)return;base=(e.clientX-sx)*.9;turn.style.transform=`rotateY(${base}deg)`});
+addEventListener('pointerup',()=>{if(!dr)return;dr=false;setTimeout(()=>{if(performance.now()-lastT>1500){manual=0;turn.style.transform='';turn.style.animation='turn180 9s ease-in-out infinite alternate'}},400)});
+// Загрузка фото из jesus.jpg или из памяти / кнопки
+function applyImg(src){document.querySelectorAll('.jimg').forEach(im=>im.src=src)}
+const saved=localStorage.getItem('lm_jesus_img');if(saved)applyImg(saved);
+document.querySelector('.l3 .jimg').onerror=function(){this.onerror=null;applyImg('data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360"><defs><radialGradient id="g" cx="50%" cy="35%" r="60%"><stop offset="0%" stop-color="#ffe4a8" stop-opacity=".55"/><stop offset="60%" stop-color="#ff7b00" stop-opacity=".18"/><stop offset="100%" stop-color="#050201"/></radialGradient></defs><rect width="300" height="360" fill="#060302"/><circle cx="150" cy="150" r="110" fill="url(#g)"/><circle cx="150" cy="118" r="68" fill="none" stroke="#ffe4a8" stroke-width="3" opacity=".8"/><path d="M150 60 L150 96 M132 76 L168 76" stroke="#ff6200" stroke-width="5" stroke-linecap="round"/><text x="150" y="290" text-anchor="middle" fill="#ffe4a8" font-family="serif" font-size="20">ИИСУС ХРИСТОС</text></svg>'))};
+$('pick').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const cv=document.createElement('canvas'),w=420,h=Math.round(w*im.height/im.width);cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);const d=cv.toDataURL('image/jpeg',.82);localStorage.setItem('lm_jesus_img',d);applyImg(d);$('bMsg').textContent='Фото установлено в 3D-памятник!';};im.src=r.result};r.readAsDataURL(f)};
+// Искры и прокрутка
+const dc=$('dust'),dx=dc.getContext('2d');let dw,dh,ds=[];function rsz(){dw=dc.width=innerWidth;dh=dc.height=innerHeight}rsz();addEventListener('resize',rsz);
+for(let i=0;i<48;i++)ds.push({x:Math.random()*dw,y:Math.random()*dh,r:Math.random()*1.6+.4,vy:-Math.random()*.35-.08,a:Math.random()*.55+.15});
+(function lp(){dx.clearRect(0,0,dw,dh);ds.forEach(p=>{p.y+=p.vy;if(p.y<0){p.y=dh;p.x=Math.random()*dw}dx.beginPath();dx.arc(p.x,p.y,p.r,0,7);dx.fillStyle='rgba(255,196,90,'+p.a+')';dx.fill()});requestAnimationFrame(lp)})();
 addEventListener('scroll',()=>{const d=document.documentElement;$('bar').style.width=(d.scrollTop/(d.scrollHeight-innerHeight)*100)+'%'});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 </script></body></html>
