@@ -3,117 +3,85 @@
 <title>LUX MUNDI — Иисус Христос</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#030201;--card:rgba(18,10,4,.85);--t:#fff6e5;--m:#c2a684;--g:#ffae33;--gb:#ffe4a8;--or:#ff6200;--b:rgba(255,174,51,.26)}
+:root{--bg:#020203;--card:rgba(13,14,18,.86);--t:#f6f8fb;--m:#9ba5b4;--s:#d9e1ec;--w:#ffffff;--b:rgba(217,225,236,.22)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--t);font-family:Montserrat,sans-serif;overflow-x:hidden;line-height:1.55;background-image:radial-gradient(circle at 50% 6%,rgba(255,98,0,.2),transparent 42%),radial-gradient(circle at 10% 62%,rgba(255,174,51,.09),transparent 45%)}
-#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--or),var(--gb),#fff);z-index:999;box-shadow:0 0 14px var(--g)}
+body{background:var(--bg);color:var(--t);font-family:Montserrat,sans-serif;overflow-x:hidden;line-height:1.55;background-image:radial-gradient(circle at 50% 8%,rgba(220,232,248,.14),transparent 44%),radial-gradient(circle at 10% 65%,rgba(150,165,185,.08),transparent 45%)}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#6e7887,#d9e1ec,#fff);z-index:999;box-shadow:0 0 14px #fff}
 #dust{position:fixed;inset:0;z-index:1;pointer-events:none}
 .wrap{position:relative;z-index:2;max-width:640px;margin:auto;padding-bottom:64px}
-header{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(3,2,1,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--b)}
-.logo{font-family:Cinzel,serif;color:var(--gb);letter-spacing:.18em;font-size:14px;text-shadow:0 0 12px var(--or)}
-.hero{position:relative;padding:16px 14px 20px;text-align:center;overflow:hidden}
-.rays{position:absolute;inset:-45%;background:conic-gradient(from 0deg,transparent 0deg,rgba(255,174,51,.12) 14deg,transparent 28deg,transparent 55deg,rgba(255,98,0,.1) 70deg,transparent 85deg);animation:spin 36s linear infinite;pointer-events:none}
+header{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(2,2,3,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--b)}
+.logo{font-family:Cinzel,serif;color:#fff;letter-spacing:.18em;font-size:14px;text-shadow:0 0 12px rgba(255,255,255,.5)}
+.hero{position:relative;padding:14px 14px 18px;text-align:center;overflow:hidden}
+.rays{position:absolute;inset:-45%;background:conic-gradient(from 0deg,transparent 0deg,rgba(230,240,255,.08) 14deg,transparent 28deg,transparent 55deg,rgba(255,255,255,.07) 70deg,transparent 85deg);animation:spin 38s linear infinite;pointer-events:none}
 @keyframes spin{to{transform:rotate(360deg)}}
-.kicker{font-size:10px;letter-spacing:.28em;color:var(--g);text-transform:uppercase;margin-bottom:4px;position:relative}
-h1{font-family:Cinzel,serif;font-size:clamp(30px,9vw,44px);line-height:1.04;background:linear-gradient(180deg,#fff 12%,var(--gb) 56%,var(--or) 96%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(255,110,0,.35));position:relative}
-.sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--m);margin-top:4px;position:relative}
-.stage{position:relative;width:270px;height:330px;margin:14px auto 6px;perspective:1000px;touch-action:pan-y;cursor:grab;user-select:none}
+.kicker{font-size:10px;letter-spacing:.28em;color:var(--m);text-transform:uppercase;margin-bottom:4px}
+h1{font-family:Cinzel,serif;font-size:clamp(30px,9vw,44px);line-height:1.04;background:linear-gradient(180deg,#fff 15%,#cfd8e6 65%,#7f8999);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,255,255,.28))}
+.sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--m);margin-top:4px}
+.stage{position:relative;width:100%;height:380px;max-width:420px;margin:8px auto 4px;border-radius:22px;overflow:hidden;border:1px solid var(--b);background:radial-gradient(circle at 50% 42%,rgba(210,224,242,.16),#040507 68%);box-shadow:0 0 42px rgba(220,235,255,.16),inset 0 0 36px #000;touch-action:none;cursor:grab}
 .stage:active{cursor:grabbing}
-.turntable{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:turn180 9s ease-in-out infinite alternate;will-change:transform}
-@keyframes turn180{0%{transform:rotateY(-88deg) rotateX(4deg) scale(.94)}50%{transform:rotateY(0deg) rotateX(0deg) scale(1)}100%{transform:rotateY(88deg) rotateX(-4deg) scale(.94)}}
-.layer{position:absolute;inset:0;border-radius:130px 130px 22px 22px;overflow:hidden;border:1px solid rgba(255,228,168,.45);background:#080402;backface-visibility:hidden}
-.layer img{width:100%;height:100%;object-fit:cover;object-position:50% 16%;filter:contrast(1.16) saturate(.85) sepia(.12);-webkit-mask-image:radial-gradient(ellipse 72% 78% at 50% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 72% 78% at 50% 45%,#000 55%,transparent 100%)}
-.l1{transform:translateZ(-44px);opacity:.35;filter:blur(4px) brightness(.6)}
-.l2{transform:translateZ(-22px);opacity:.6;filter:blur(2px) brightness(.8)}
-.l3{transform:translateZ(0px);opacity:1;box-shadow:0 0 42px rgba(255,98,0,.28),inset 0 0 26px rgba(0,0,0,.75)}
-.l4{transform:translateZ(22px);opacity:.45;mix-blend-mode:screen;filter:brightness(1.45) contrast(1.25)}
-.l5{transform:translateZ(42px);opacity:.28;mix-blend-mode:screen;filter:brightness(1.8) contrast(1.4)}
-.l3::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,240,200,.34) 50%,transparent 68%);background-size:260% 100%;animation:shine 4.6s linear infinite}
-@keyframes shine{0%{background-position:180% 0}100%{background-position:-80% 0}}
-.halo3d{position:absolute;top:14px;left:50%;width:112px;height:112px;margin-left:-56px;border:2px solid var(--gb);border-radius:50%;box-shadow:0 0 26px var(--gb),inset 0 0 18px var(--g);transform:translateZ(48px);animation:haloP 3.2s ease-in-out infinite;pointer-events:none}
-@keyframes haloP{50%{opacity:.6;transform:translateZ(48px) scale(1.06)}}
-.stage-info{font-size:11px;color:var(--g);letter-spacing:.08em;margin-top:2px}
+.stage canvas{width:100%;height:100%;display:block}
 .cap{font-size:11px;color:var(--m);font-family:'Cormorant Garamond',serif;font-style:italic}
-.img-btn{display:inline-block;margin-top:8px;padding:7px 13px;border-radius:99px;border:1px solid var(--b);background:rgba(255,174,51,.1);color:var(--gb);font:600 11px Montserrat;cursor:pointer}
 .reveal{opacity:0;transform:translateY(24px);transition:all .8s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
-h2{font-family:Cinzel,serif;font-size:20px;color:var(--gb);text-align:center;margin:28px 14px 12px;letter-spacing:.07em;text-shadow:0 0 14px rgba(255,98,0,.36)}
+h2{font-family:Cinzel,serif;font-size:20px;color:#fff;text-align:center;margin:28px 14px 12px;letter-spacing:.07em;text-shadow:0 0 12px rgba(255,255,255,.35)}
 .box{margin:0 14px 12px;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--b);backdrop-filter:blur(8px)}
 .tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-select,textarea{background:#0b0603;color:var(--t);border:1px solid var(--b);border-radius:10px;padding:9px;font:12.5px Montserrat;outline:none}
+select,textarea{background:#090a0d;color:var(--t);border:1px solid var(--b);border-radius:10px;padding:9px;font:12.5px Montserrat;outline:none}
 select{flex:1;min-width:95px}
 textarea{width:100%;margin:8px 0}
 .verses{max-height:270px;overflow-y:auto;padding-right:4px}
 .verses p{font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.48;padding:7px 8px;border-radius:8px;border-left:2px solid transparent;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
-.verses p:hover,.verses p.sel{background:rgba(255,174,51,.11);border-left-color:var(--g);color:var(--gb)}
-.vnum{color:var(--g);font:600 11px Montserrat;margin-right:5px}
-.star{color:var(--g);font-size:14px;opacity:.55}.star.on{opacity:1;text-shadow:0 0 8px var(--g)}
-.btn{display:inline-block;padding:9px 14px;border-radius:99px;border:0;background:linear-gradient(135deg,var(--gb),var(--g),var(--or));color:#160900;font:700 11.5px Montserrat;cursor:pointer;box-shadow:0 4px 16px rgba(255,98,0,.32)}
-.btn.ghost{background:#140b05;color:var(--gb);border:1px solid var(--b);box-shadow:none}
+.verses p:hover,.verses p.sel{background:rgba(220,232,248,.11);border-left-color:#fff;color:#fff}
+.vnum{color:var(--m);font:600 11px Montserrat;margin-right:5px}
+.star{color:#fff;font-size:14px;opacity:.35}.star.on{opacity:1;text-shadow:0 0 8px #fff}
+.btn{display:inline-block;padding:9px 14px;border-radius:99px;border:0;background:linear-gradient(135deg,#fff,#cfd8e6,#8c97a8);color:#090a0d;font:700 11.5px Montserrat;cursor:pointer;box-shadow:0 4px 16px rgba(255,255,255,.2)}
+.btn.ghost{background:#0e1015;color:#fff;border:1px solid var(--b);box-shadow:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
 .card{background:var(--card);border:1px solid var(--b);border-radius:16px;padding:13px;cursor:pointer;transition:.25s}
-.card.open{grid-column:1/-1;border-color:var(--g);box-shadow:0 0 22px rgba(255,98,0,.25)}
-.card h3{font-family:Cinzel,serif;font-size:13.5px;color:var(--gb);margin-bottom:4px}
+.card.open{grid-column:1/-1;border-color:#fff;box-shadow:0 0 22px rgba(255,255,255,.16)}
+.card h3{font-family:Cinzel,serif;font-size:13.5px;color:#fff;margin-bottom:4px}
 .card p{font-size:11px;color:var(--m)}
 .card .more{display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--b);font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--t)}
 .card.open .more{display:block}
 .tl{padding:0 18px;position:relative}
-.tl::before{content:"";position:absolute;left:24px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--gb),var(--or),transparent);box-shadow:0 0 10px var(--or)}
+.tl::before{content:"";position:absolute;left:24px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,#fff,#7f8999,transparent)}
 .ev{position:relative;padding:0 0 18px 28px}
-.ev::before{content:"";position:absolute;left:-4px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--gb);box-shadow:0 0 12px var(--or);border:2px solid #140800}
-.ev b{font-family:Cinzel,serif;color:var(--gb);font-size:13.5px;display:block}
+.ev::before{content:"";position:absolute;left:-4px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff;border:2px solid #111}
+.ev b{font-family:Cinzel,serif;color:#fff;font-size:13.5px;display:block}
 .ev span{font-size:12px;color:var(--m)}
-.step{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,174,51,.12);font-size:12.5px}
-.step input{width:18px;height:18px;accent-color:var(--g)}
-.prog{height:6px;border-radius:99px;background:#1b1007;overflow:hidden;margin-bottom:10px}
-.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--or),var(--gb));transition:width .35s}
+.step{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(217,225,236,.1);font-size:12.5px}
+.step input{width:18px;height:18px;accent-color:#fff}
+.prog{height:6px;border-radius:99px;background:#181b22;overflow:hidden;margin-bottom:10px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c8798,#fff);transition:width .35s}
 footer{text-align:center;padding:26px 14px;font-size:11px;color:var(--m);border-top:1px solid var(--b)}
 </style></head><body>
 <canvas id="dust"></canvas><div id="bar"></div>
 <div class="wrap">
 <header><div class="logo">✦ LUX MUNDI</div><span style="font-size:10px;color:var(--m)">ПАМЯТНИК ХРИСТУ</span></header>
 <section class="hero"><div class="rays"></div>
-<div class="kicker">— Иисус Христос · Путь · Истина · Жизнь —</div>
+<div class="kicker">— Иисус Христос · Свет · Истина —</div>
 <h1>СВЕТ<br>МИРУ</h1>
 <p class="sub">«Аз есмь путь и истина и жизнь» (Ин. 14:6)</p>
-<div class="stage" id="stage"><div class="turntable" id="turn">
-<div class="layer l1"><img class="jimg" src="jesus.jpg" alt="Иисус"></div>
-<div class="layer l2"><img class="jimg" src="jesus.jpg" alt="Иисус"></div>
-<div class="layer l3"><img class="jimg" src="jesus.jpg" alt="Иисус"></div>
-<div class="layer l4"><img class="jimg" src="jesus.jpg" alt="Иисус"></div>
-<div class="layer l5"><img class="jimg" src="jesus.jpg" alt="Иисус"></div>
-<div class="halo3d"></div>
-</div></div>
-<div class="stage-info">Авто-поворот 180° · можно крутить пальцем</div>
-<p class="cap">Иисус Христос в терновом венце</p>
-<label class="img-btn">📷 Выбрать фото с телефона<input type="file" id="pick" accept="image/*" hidden></label>
+<div class="stage" id="stage"></div>
+<p class="cap">3D-скульптура · авто-поворот 180° · крути пальцем</p>
 </section>
 <h2 class="reveal">Священное Писание — Изучение</h2>
 <div class="box reveal">
-<div class="tools">
-<select id="bookSel"></select>
-<button class="btn ghost" id="fMinus">A−</button>
-<button class="btn ghost" id="fPlus">A+</button>
-</div>
+<div class="tools"><select id="bookSel"></select><button class="btn ghost" id="fMinus">A−</button><button class="btn ghost" id="fPlus">A+</button></div>
 <div class="verses" id="vList"></div>
-<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
-<button class="btn" id="loadOnline">🌐 Загрузить главу из сети</button>
-<button class="btn ghost" id="favOnly">★ Только избранные</button>
+<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="loadOnline">🌐 Загрузить главу</button><button class="btn ghost" id="favOnly">★ Избранное</button></div>
+<p id="bMsg" style="font-size:11px;color:var(--m);margin-top:6px"></p>
 </div>
-<p id="bMsg" style="font-size:11px;color:var(--g);margin-top:6px"></p>
-</div>
-
 <h2 class="reveal">Понятия Библии</h2>
 <div class="grid">
 <div class="card reveal" onclick="this.classList.toggle('open')"><h3>Благодать</h3><p>Незаслуженный дар Бога</p><div class="more">«Благодатию вы спасены чрез веру» (Еф. 2:8).</div></div>
-<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Агапэ</h3><p>Жертвенная любовь</p><div class="more">«Бог есть любовь» (1 Ин. 4:8). Любить — отдавать себя.</div></div>
+<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Агапэ</h3><p>Жертвенная любовь</p><div class="more">«Бог есть любовь» (1 Ин. 4:8).</div></div>
 <div class="card reveal" onclick="this.classList.toggle('open')"><h3>Вера</h3><p>Доверие Богу</p><div class="more">«Вера есть осуществление ожидаемого» (Евр. 11:1).</div></div>
 <div class="card reveal" onclick="this.classList.toggle('open')"><h3>Покаяние</h3><p>Перемена сердца</p><div class="more">Поворот от тьмы к свету и новая жизнь.</div></div>
 <div class="card reveal" onclick="this.classList.toggle('open')"><h3>Свет</h3><p>Победа над тьмой</p><div class="more">«Я свет миру» (Ин. 8:12).</div></div>
 <div class="card reveal" onclick="this.classList.toggle('open')"><h3>Воскресение</h3><p>Надежда вечности</p><div class="more">«Я есмь воскресение и жизнь» (Ин. 11:25).</div></div>
 </div>
-
 <h2 class="reveal">Путь Христа</h2>
 <div class="tl reveal">
 <div class="ev"><b>Рождество</b><span>Воплощение Бога в Вифлееме</span></div>
@@ -122,7 +90,6 @@ footer{text-align:center;padding:26px 14px;font-size:11px;color:var(--m);border-
 <div class="ev"><b>Голгофа</b><span>Крестная жертва за мир</span></div>
 <div class="ev"><b>Воскресение</b><span>Пустая гробница и надежда</span></div>
 </div>
-
 <h2 class="reveal">Духовный рост</h2>
 <div class="box reveal">
 <div class="prog"><i id="pbar"></i></div>
@@ -132,6 +99,7 @@ footer{text-align:center;padding:26px 14px;font-size:11px;color:var(--m);border-
 </div>
 <footer>✦ ИИСУС ХРИСТОС — СВЕТ МИРУ ✦<br>«Придите ко Мне все труждающиеся» (Мф. 11:28)</footer>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=i=>document.getElementById(i);
 const BIBLE={
@@ -142,34 +110,108 @@ const BIBLE={
 "Пс. 22":{"1":"Господь — Пастырь мой; я ни в чём не буду нуждаться.","2":"Он покоит меня на злачных пажитях и водит меня к водам тихим.","3":"Подкрепляет душу мою, направляет меня на стези правды ради имени Своего.","4":"Если я пойду и долиною смертной тени, не убоюсь зла, потому что Ты со мной."},
 "1 Кор. 13":{"4":"Любовь долготерпит, милосердствует, любовь не завидует, любовь не превозносится, не гордится.","13":"А теперь пребывают сии три: вера, надежда, любовь; но любовь из них больше."}
 };
+// --- Библия и рост ---
 let favs=JSON.parse(localStorage.getItem('lm_fav')||'[]'),onlyFav=false,fsz=18;
 Object.keys(BIBLE).forEach(b=>{const o=document.createElement('option');o.value=b;o.textContent=b;$('bookSel').appendChild(o)});
 function renderBible(){const b=$('bookSel').value,v=BIBLE[b]||{};let ent=Object.entries(v);if(onlyFav)ent=ent.filter(([n])=>favs.includes(b+':'+n));
-$('vList').innerHTML=ent.map(([n,t])=>`<p onclick="pickV(this)" style="font-size:${fsz}px"><span><span class="vnum">${n}</span>${t}</span><span class="star ${favs.includes(b+':'+n)?'on':''}" onclick="event.stopPropagation();togFav('${b}:${n}')">★</span></p>`).join('');$('bMsg').textContent='Встроенный Синодальный текст · нажми ★, чтобы сохранить стих';}
+$('vList').innerHTML=ent.map(([n,t])=>`<p onclick="pickV(this)" style="font-size:${fsz}px"><span><span class="vnum">${n}</span>${t}</span><span class="star ${favs.includes(b+':'+n)?'on':''}" onclick="event.stopPropagation();togFav('${b}:${n}')">★</span></p>`).join('');$('bMsg').textContent='Синодальный текст · нажми ★, чтобы сохранить стих';}
 window.pickV=el=>{document.querySelectorAll('.verses p').forEach(p=>p.classList.remove('sel'));el.classList.add('sel')};
 window.togFav=k=>{favs.includes(k)?favs=favs.filter(x=>x!==k):favs.push(k);localStorage.setItem('lm_fav',JSON.stringify(favs));renderBible()};
-$('bookSel').onchange=renderBible;$('favOnly').onclick=()=>{onlyFav=!onlyFav;$('favOnly').textContent=onlyFav?'★ Все стихи':'★ Только избранные';renderBible()};
+$('bookSel').onchange=renderBible;$('favOnly').onclick=()=>{onlyFav=!onlyFav;$('favOnly').textContent=onlyFav?'★ Все стихи':'★ Избранное';renderBible()};
 $('fPlus').onclick=()=>{fsz=Math.min(24,fsz+2);renderBible()};$('fMinus').onclick=()=>{fsz=Math.max(14,fsz-2);renderBible()};renderBible();
 $('loadOnline').onclick=async()=>{const map={'Ин. 1':[43,1],'Ин. 3':[43,3],'Мф. 5':[40,5],'Ин. 14':[43,14],'Пс. 22':[19,22],'1 Кор. 13':[53,13]};const m=map[$('bookSel').value];if(!m)return;$('bMsg').textContent='Загружаю...';try{const r=await fetch(`https://bolls.life/get-text/RST/${m[0]}/${m[1]}/`);const d=await r.json();$('vList').innerHTML=d.slice(0,40).map(x=>`<p onclick="pickV(this)" style="font-size:${fsz}px"><span><span class="vnum">${x.verse}</span>${x.text}</span></p>`).join('');$('bMsg').textContent='Загружено из полной Библии (RST)';}catch(e){$('bMsg').textContent='Нет сети — оставлен встроенный текст';}};
 const STEPS=['Молитва утром и вечером','Прочитать главу Евангелия','Сделать доброе дело','Простить обиду','Поблагодарить Бога за 3 вещи','Помочь нуждающемуся'];
 let done=JSON.parse(localStorage.getItem('lm_steps')||'[]');
-function updSteps(){$('steps').innerHTML=STEPS.map((s,i)=>`<label class="step"><input type="checkbox" ${done[i]?'checked':''} onchange="tk(${i},this.checked)"><span>${s}</span></label>`).join('');const p=Math.round(done.filter(Boolean).length/STEPS.length*100);$('pbar').style.width=p+'%'}
+function updSteps(){$('steps').innerHTML=STEPS.map((s,i)=>`<label class="step"><input type="checkbox" ${done[i]?'checked':''} onchange="tk(${i},this.checked)"><span>${s}</span></label>`).join('');$('pbar').style.width=Math.round(done.filter(Boolean).length/STEPS.length*100)+'%'}
 window.tk=(i,v)=>{done[i]=v;localStorage.setItem('lm_steps',JSON.stringify(done));updSteps()};updSteps();
 $('note').value=localStorage.getItem('lm_note')||'';$('saveNote').onclick=()=>{localStorage.setItem('lm_note',$('note').value);$('saveNote').textContent='✓ Сохранено';setTimeout(()=>$('saveNote').textContent='💾 Сохранить',1400)};
-// 3D поворот пальцем + возврат к авто 180°
-const turn=$('turn'),stage=$('stage');let dr=false,sx=0,base=0,manual=0,lastT=0;
-stage.addEventListener('pointerdown',e=>{dr=true;sx=e.clientX;manual=1;turn.style.animation='none';lastT=performance.now()});
-addEventListener('pointermove',e=>{if(!dr)return;base=(e.clientX-sx)*.9;turn.style.transform=`rotateY(${base}deg)`});
-addEventListener('pointerup',()=>{if(!dr)return;dr=false;setTimeout(()=>{if(performance.now()-lastT>1500){manual=0;turn.style.transform='';turn.style.animation='turn180 9s ease-in-out infinite alternate'}},400)});
-// Загрузка фото из jesus.jpg или из памяти / кнопки
-function applyImg(src){document.querySelectorAll('.jimg').forEach(im=>im.src=src)}
-const saved=localStorage.getItem('lm_jesus_img');if(saved)applyImg(saved);
-document.querySelector('.l3 .jimg').onerror=function(){this.onerror=null;applyImg('data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360"><defs><radialGradient id="g" cx="50%" cy="35%" r="60%"><stop offset="0%" stop-color="#ffe4a8" stop-opacity=".55"/><stop offset="60%" stop-color="#ff7b00" stop-opacity=".18"/><stop offset="100%" stop-color="#050201"/></radialGradient></defs><rect width="300" height="360" fill="#060302"/><circle cx="150" cy="150" r="110" fill="url(#g)"/><circle cx="150" cy="118" r="68" fill="none" stroke="#ffe4a8" stroke-width="3" opacity=".8"/><path d="M150 60 L150 96 M132 76 L168 76" stroke="#ff6200" stroke-width="5" stroke-linecap="round"/><text x="150" y="290" text-anchor="middle" fill="#ffe4a8" font-family="serif" font-size="20">ИИСУС ХРИСТОС</text></svg>'))};
-$('pick').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const cv=document.createElement('canvas'),w=420,h=Math.round(w*im.height/im.width);cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);const d=cv.toDataURL('image/jpeg',.82);localStorage.setItem('lm_jesus_img',d);applyImg(d);$('bMsg').textContent='Фото установлено в 3D-памятник!';};im.src=r.result};r.readAsDataURL(f)};
-// Искры и прокрутка
+// --- 3D Скульптура Иисуса (серебро/белый/чёрный) ---
+const st=$('stage');const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(36,1,.1,60);cam.position.set(0,.08,4.75);
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,1.8));st.appendChild(ren.domElement);
+const rt=new THREE.WebGLCubeRenderTarget(256,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});
+const cc=new THREE.CubeCamera(.1,20,rt),es=new THREE.Scene();es.background=new THREE.Color(0x020304);
+[[0,6,0,10,10,0xffffff,6],[-6,1,2,8,4,.35],[6,2,-3,8,4,1.2],[0,-5,0,8,0,.1]].forEach(([x,y,z,w,h,b])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(10,10),new THREE.MeshBasicMaterial({color:b*0xffffff}));m.position.set(x,y,z);if(x)m.lookAt(0,0,0);else m.rotation.x=x===-0?0:Math.PI/2;es.add(m)});
+cc.update(ren,es);scene.environment=rt.texture;
+const silver=new THREE.MeshStandardMaterial({color:0xeef3fa,metalness:.88,roughness:.22,envMapIntensity:1.5});
+const snow=new THREE.MeshStandardMaterial({color:0xffffff,metalness:.65,roughness:.18,envMapIntensity:1.6});
+const darkM=new THREE.MeshStandardMaterial({color:0x3a414d,metalness:.92,roughness:.32});
+const glowM=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.55});
+const root=new THREE.Group(),bust=new THREE.Group();root.add(bust);scene.add(root);
+// Свет
+scene.add(new THREE.AmbientLight(0x8895aa,.6));
+const k=new THREE.DirectionalLight(0xffffff,2.2);k.position.set(-2.2,3.5,4);scene.add(k);
+const rim=new THREE.PointLight(0xdce8ff,2.6,10);rim.position.set(2.2,1.4,-1.6);scene.add(rim);
+const topL=new THREE.PointLight(0xffffff,1.8,8);topL.position.set(0,2.6,1.2);scene.add(topL);
+// Голова с проработанными чертами
+const headG=new THREE.SphereGeometry(.56,56,42),pos=headG.attributes.position;
+for(let i=0;i<pos.count;i++){let x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
+let nx=x/.56,ny=y/.56,nz=z/.56;
+let X=nx*1.05,Y=ny*1.18,Z=nz*1.02;
+if(Y<0){const t=Math.min(1,-Y/1.1);X*=(1-.16*t*t)}
+if(nz>0){
+// Лоб и надбровье
+Z+=Math.exp(-((Y-.28)**2)/.04)*.045;
+// Глазницы (впадины)
+const ey=Math.exp(-((Y-.11)**2)/.012),ex=Math.exp(-((Math.abs(X)-.27)**2)/.025);
+Z-=ey*ex*.11;
+// Нос
+const nose=Math.exp(-(X*X)/.011)*Math.max(0,1-Math.abs(Y+.02)/.28);
+Z+=nose*.14;
+// Скулы
+Z+=Math.exp(-((Y+.08)**2)/.04)*Math.exp(-((Math.abs(X)-.46)**2)/.04)*.045;
+// Губы
+Z+=Math.exp(-((Y+.31)**2)/.008)*Math.exp(-(X*X)/.045)*.055;
+Z-=Math.exp(-((Y+.27)**2)/.003)*Math.exp(-(X*X)/.04)*.025;
+// Подбородок
+Z+=Math.exp(-((Y+.58)**2)/.03)*Math.exp(-(X*X)/.05)*.06;
+}
+pos.setXYZ(i,X*.56,Y*.56,Z*.56)}
+headG.computeVertexNormals();const head=new THREE.Mesh(headG,silver);head.position.y=.12;head.rotation.x=.15;bust.add(head);
+// Глаза (опущенные веки)
+[-1,1].forEach(s=>{const lid=new THREE.Mesh(new THREE.SphereGeometry(.085,20,14),silver);lid.scale.set(1.15,.55,.7);lid.position.set(s*.16,.19,.49);lid.rotation.z=s*.12;bust.add(lid);const brow=new THREE.Mesh(new THREE.BoxGeometry(.16,.03,.05),silver);brow.position.set(s*.16,.275,.51);brow.rotation.z=-s*.16;bust.add(brow)});
+// Шея, плечи и складки одежды
+const sh=new THREE.LatheGeometry([new THREE.Vector2(.28,0),new THREE.Vector2(.34,.14),new THREE.Vector2(.72,.34),new THREE.Vector2(.98,.58),new THREE.Vector2(1.06,.9),new THREE.Vector2(.95,1.15)].map(v=>new THREE.Vector2(v.x,v.y)),48);
+const shPos=sh.attributes.position;
+for(let i=0;i<shPos.count;i++){let x=shPos.getX(i),y=shPos.getY(i),z=shPos.getZ(i);const a=Math.atan2(z,x);const fold=Math.sin(a*9+y*3)*.045*(y/.9);x*=1+fold;z*=1+fold;z*=.72;shPos.setXYZ(i,x,y,z)}
+sh.computeVertexNormals();const torso=new THREE.Mesh(sh,silver);torso.position.y=-1.28;bust.add(torso);
+const neck=new THREE.Mesh(new THREE.CylinderGeometry(.2,.25,.36,28),silver);neck.position.set(0,-.42,.04);bust.add(neck);
+// Длинные волнистые волосы (пряди)
+function lock(pts,r,mat){const c=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));bust.add(new THREE.Mesh(new THREE.TubeGeometry(c,22,r,8,false),mat))}
+for(let i=0;i<16;i++){const s=i%2?1:-1,a=i/16*Math.PI;const bx=s*(.34+Math.sin(a)*.14),z0=-.1+Math.cos(a)*.28;
+lock([[s*.08,.72,.16],[bx*.75,.62,.28],[bx,.36,.24],[bx*1.15,.02,.12],[bx*1.2,-.38,.08],[bx*1.05,-.78,.16],[bx*.9,-1.02,.24]],.055+((i%3)*.012),i%3?snow:silver);
+lock([[s*.12,.7,-.12],[bx*.9,.56,-.26],[bx*1.18,.18,-.3],[bx*1.25,-.28,-.22],[bx*1.15,-.72,-.12]],.065,silver)}
+// Борода и усы
+for(let i=0;i<13;i++){const s=i%2?1:-1,a=i/13;const x=s*(.04+a*.26);
+lock([[x,-.26,.46+(1-a)*.1],[x*1.08,-.48,.44],[x*1.02,-.72,.38],[x*.82,-.96,.32+(a*.1)]],.042+.012*(i%2),i%2?snow:silver)}
+[-1,1].forEach(s=>lock([[s*.03,-.2,.55],[s*.14,-.25,.56],[s*.25,-.36,.46],[s*.28,-.52,.38]],.036,snow));
+// Терновый венец
+function crownRing(y,rad,tilt){const pts=[];for(let i=0;i<=36;i++){const a=i/36*Math.PI*2;pts.push([Math.cos(a)*rad,y+Math.sin(a*3)*.025+tilt*Math.cos(a),Math.sin(a)*rad*.96+.02])}
+const cv=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));bust.add(new THREE.Mesh(new THREE.TubeGeometry(cv,64,.028,7,true),darkM));
+for(let i=0;i<18;i++){const a=i/18*Math.PI*2;const sp=new THREE.Mesh(new THREE.ConeGeometry(.018,.12,6),snow);sp.position.set(Math.cos(a)*rad,y+Math.sin(a*3)*.025,Math.sin(a)*rad*.96+.02);sp.lookAt(Math.cos(a)*rad*2.2,y+.1+Math.sin(i)*.08,Math.sin(a)*rad*2.1);bust.add(sp)}}
+crownRing(.46,.52,.04);crownRing(.47,.49,-.03);
+// 3D-нимб и лучи
+const halo=new THREE.Group();halo.position.set(0,.36,-.46);bust.add(halo);
+[.62,.68].forEach(r=>halo.add(new THREE.Mesh(new THREE.TorusGeometry(r,.012,10,72),glowM)));
+for(let i=0;i<28;i++){const a=i/28*Math.PI*2,r1=.7,r2=i%2?1.02:.86;const ray=new THREE.Mesh(new THREE.BoxGeometry(.012,.012,r2-r1),glowM);ray.position.set(Math.cos(a)*(r1+r2)/2,Math.sin(a)*(r1+r2)/2,0);ray.rotation.z=a+Math.PI/2;halo.add(ray)}
+// Парящие снежно-белые частицы
+const pp=[];for(let i=0;i<140;i++){const a=Math.random()*6.28,r=.6+Math.random()*1.4;pp.push(Math.cos(a)*r,-1.2+Math.random()*3,Math.sin(a)*r)}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(pp,3));
+const sparks=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffffff,size:.032,transparent:true,opacity:.68}));scene.add(sparks);
+// Вращение на 180° + управление пальцем
+let drag=false,lx=0,rotY=0,vel=0,t0=0;st.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;t0=performance.now()});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=(e.clientX-lx)*.012;rotY+=dx;vel=dx;lx=e.clientX});
+addEventListener('pointerup',()=>{drag=false});
+function size(){const w=st.clientWidth,h=st.clientHeight;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}size();addEventListener('resize',size);
+const clock=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);const t=clock.getElapsedTime();
+if(drag){bust.rotation.y=rotY}else{const idle=performance.now()-t0>1800;if(idle){bust.rotation.y=Math.sin(t*.52)*Math.PI*.5;rotY=bust.rotation.y}else{rotY+=vel;vel*=.92;bust.rotation.y=rotY}}
+root.position.y=Math.sin(t*1.1)*.035;sparks.rotation.y=t*.08;halo.children.forEach((c,i)=>{if(i<2)c.material.opacity=.42+.24*Math.sin(t*2.2+i)});
+ren.render(scene,cam)})();
+// Искры на фоне и прокрутка
 const dc=$('dust'),dx=dc.getContext('2d');let dw,dh,ds=[];function rsz(){dw=dc.width=innerWidth;dh=dc.height=innerHeight}rsz();addEventListener('resize',rsz);
-for(let i=0;i<48;i++)ds.push({x:Math.random()*dw,y:Math.random()*dh,r:Math.random()*1.6+.4,vy:-Math.random()*.35-.08,a:Math.random()*.55+.15});
-(function lp(){dx.clearRect(0,0,dw,dh);ds.forEach(p=>{p.y+=p.vy;if(p.y<0){p.y=dh;p.x=Math.random()*dw}dx.beginPath();dx.arc(p.x,p.y,p.r,0,7);dx.fillStyle='rgba(255,196,90,'+p.a+')';dx.fill()});requestAnimationFrame(lp)})();
+for(let i=0;i<44;i++)ds.push({x:Math.random()*dw,y:Math.random()*dh,r:Math.random()*1.5+.4,vy:-Math.random()*.3-.07,a:Math.random()*.5+.15});
+(function lp(){dx.clearRect(0,0,dw,dh);ds.forEach(p=>{p.y+=p.vy;if(p.y<0){p.y=dh;p.x=Math.random()*dw}dx.beginPath();dx.arc(p.x,p.y,p.r,0,7);dx.fillStyle='rgba(245,250,255,'+p.a+')';dx.fill()});requestAnimationFrame(lp)})();
 addEventListener('scroll',()=>{const d=document.documentElement;$('bar').style.width=(d.scrollTop/(d.scrollHeight-innerHeight)*100)+'%'});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 </script></body></html>
