@@ -1,80 +1,151 @@
 <!DOCTYPE html><html lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ЛЮМОС</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<title>LUX MUNDI — Свет Миру</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050508;--p:#0c0d14;--c:#12141e;--t:#f3efe6;--m:#9a9488;--g:#d6b36a;--gb:#f5dca0;--b:rgba(214,179,106,.25)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--t);font-family:Montserrat,sans-serif;padding-bottom:30px;overflow-x:hidden}
-header{position:sticky;top:0;z-index:99;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(5,5,8,.92);border-bottom:1px solid var(--b)}
-.mk{width:32px;height:32px;border-radius:50%;border:1px solid var(--g);display:grid;place-items:center;font-family:Cinzel;color:var(--gb)}
-.hero{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px;max-width:560px;margin:auto;position:relative}
-.hero h1{font-family:Cinzel;font-size:25px;line-height:1.1;color:var(--gb)}
-.hero p{font-size:11px;color:var(--m);margin-top:6px;max-width:190px}
-.photo-wrap{width:155px;height:185px;position:relative;flex-shrink:0;border-radius:18px;overflow:hidden;box-shadow:0 0 28px rgba(214,179,106,.28)}
-.photo-wrap img{width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(1.05)}
-.photo-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050508 0%,transparent 35%,transparent 75%,#050508 100%),linear-gradient(0deg,#050508 0%,transparent 30%)}
-.ctl{padding:8px 14px;display:flex;flex-direction:column;gap:8px;max-width:560px;margin:auto}
-.row{display:flex;gap:6px}
-input{flex:1;min-width:0;background:var(--p);border:1px solid var(--b);border-radius:99px;padding:10px;color:var(--t);font:13px Montserrat;outline:none}
-.btn{padding:10px 14px;border:0;border-radius:99px;background:var(--gb);color:#141006;font:700 12px Montserrat;cursor:pointer;white-space:nowrap}
-.g{background:var(--p);color:var(--t);border:1px solid var(--b)}
-.chips{display:flex;gap:6px;overflow-x:auto}.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;padding:6px 10px;border-radius:99px;border:1px solid var(--b);background:var(--p);color:var(--m);font:11px Montserrat;cursor:pointer}
-.chip.on{background:rgba(214,179,106,.18);border-color:var(--g);color:var(--gb)}
-.map{margin:8px 14px;height:300px;border-radius:18px;overflow:hidden;border:1px solid var(--b);max-width:560px}
-#map{width:100%;height:100%;background:#0b0d14}
-.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.86) contrast(.95)}
-.st{margin:8px 14px;padding:9px 12px;border-radius:12px;background:rgba(214,179,106,.1);border:1px solid var(--b);color:var(--gb);font-size:12px;display:none}
-.st.on{display:block}
-.p{width:14px;height:14px;border-radius:50%;background:#f5dca0;border:2px solid #0b0c12;box-shadow:0 0 8px #f5dca0}
-.pu{width:18px;height:18px;border-radius:50%;background:#8fd3ff;border:3px solid #071018}
-.pf{width:14px;height:14px;border-radius:50%;background:#ff9f68;border:2px solid #0b0c12}
+:root{--bg:#030201;--card:rgba(18,10,4,.82);--t:#fff6e5;--m:#b89b7a;--g:#ffae33;--gb:#ffe09e;--or:#ff5e00;--b:rgba(255,174,51,.26)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font-family:Montserrat,sans-serif;overflow-x:hidden;line-height:1.5;
+background-image:radial-gradient(circle at 50% 8%,rgba(255,94,0,.18),transparent 42%),radial-gradient(circle at 10% 65%,rgba(255,174,51,.09),transparent 45%)}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--or),var(--gb),#fff);z-index:999;box-shadow:0 0 14px var(--g)}
+.wrap{position:relative;z-index:2;max-width:640px;margin:auto;padding-bottom:60px}
+header{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(3,2,1,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--b)}
+.logo{font-family:Cinzel,serif;color:var(--gb);letter-spacing:.2em;font-size:14px;text-shadow:0 0 12px var(--or)}
+.hero{position:relative;padding:18px 14px 24px;text-align:center;overflow:hidden}
+.rays{position:absolute;inset:-45%;background:conic-gradient(from 0deg,transparent 0deg,rgba(255,174,51,.12) 14deg,transparent 28deg,transparent 55deg,rgba(255,94,0,.1) 70deg,transparent 85deg);animation:spin 32s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.kicker{font-size:10px;letter-spacing:.3em;color:var(--g);text-transform:uppercase;margin-bottom:6px;position:relative}
+h1{font-family:Cinzel,serif;font-size:clamp(32px,9.5vw,48px);line-height:1.04;background:linear-gradient(180deg,#fff 10%,var(--gb) 55%,var(--or) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,120,0,.35));position:relative}
+.sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--m);margin-top:4px;position:relative}
+.stage{position:relative;height:390px;margin:8px auto 4px;max-width:420px;border-radius:26px;overflow:hidden;border:1px solid var(--b);background:radial-gradient(circle at 50% 42%,rgba(255,120,0,.22),rgba(8,4,1,.92) 68%);box-shadow:0 0 46px rgba(255,94,0,.24),inset 0 0 36px rgba(0,0,0,.9);touch-action:none;cursor:grab}
+.stage canvas{width:100%;height:100%;display:block}
+.hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.14em;color:var(--g);opacity:.85;pointer-events:none;text-transform:uppercase}
+.reveal{opacity:0;transform:translateY(28px);transition:all .85s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+h2{font-family:Cinzel,serif;font-size:21px;color:var(--gb);text-align:center;margin:32px 14px 12px;letter-spacing:.08em;text-shadow:0 0 16px rgba(255,94,0,.4)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--b);border-radius:16px;padding:14px;cursor:pointer;transition:transform .25s,border-color .3s,box-shadow .3s;backdrop-filter:blur(8px);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,174,51,.14),transparent 55%);opacity:0;transition:.3s}
+.card:active{transform:scale(.96)}
+.card.open{grid-column:1/-1;border-color:var(--g);box-shadow:0 0 26px rgba(255,94,0,.28)}
+.card.open::before{opacity:1}
+.card h3{font-family:Cinzel,serif;font-size:14px;color:var(--gb);margin-bottom:4px}
+.card p{font-size:11.5px;color:var(--m)}
+.card .more{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--b);font-family:'Cormorant Garamond',serif;font-size:16.5px;color:var(--t)}
+.card.open .more{display:block}
+.tl{padding:0 18px;position:relative}
+.tl::before{content:"";position:absolute;left:24px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--gb),var(--or),transparent);box-shadow:0 0 10px var(--or)}
+.ev{position:relative;padding:0 0 20px 28px}
+.ev::before{content:"";position:absolute;left:-4px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--gb);box-shadow:0 0 14px var(--or);border:2px solid #140800}
+.ev b{font-family:Cinzel,serif;color:var(--gb);font-size:14px;display:block}
+.ev span{font-size:12px;color:var(--m)}
+.verse-box{margin:16px 14px;padding:22px 16px;border-radius:20px;background:var(--card);border:1px solid var(--b);text-align:center;box-shadow:0 0 30px rgba(255,94,0,.14)}
+.verse-box p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--t);margin:10px 0;min-height:60px;transition:opacity .35s,transform .35s}
+.verse-box small{color:var(--g);letter-spacing:.14em;font-size:11px;text-transform:uppercase}
+.btn{display:inline-block;margin-top:8px;padding:12px 22px;border-radius:99px;border:0;background:linear-gradient(135deg,var(--gb),var(--g),var(--or));color:#160900;font:800 12px Montserrat;cursor:pointer;box-shadow:0 6px 24px rgba(255,94,0,.38)}
+footer{text-align:center;padding:24px 14px;font-size:11px;color:var(--m);border-top:1px solid var(--b)}
 </style></head><body>
-<header><div style="display:flex;align-items:center;gap:8px"><div class="mk">L</div>
-<div><b style="font-family:Cinzel;color:var(--gb);font-size:14px">ЛЮМОС</b><br><span style="font-size:8px;color:var(--m)">МАГИЧЕСКИЙ ПРОВОДНИК</span></div></div>
-<button class="btn" id="loc">✨ Люмос</button></header>
-<div class="hero"><div><h1>МАГИЯ<br>РЯДОМ</h1><p>Кафе, салоны и тайные места вокруг тебя.</p></div>
-<div class="photo-wrap"><img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=500&q=85" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=85'" alt="Волшебница"></div></div>
-<div class="ctl"><div class="row"><input id="adr" placeholder="Город или улица"><button class="btn g" id="go">Найти</button></div>
-<div class="chips" id="ch">
-<button class="chip on" data-c="restaurant">☕ Кафе</button>
-<button class="chip" data-c="hair">🪄 Салоны</button>
-<button class="chip" data-c="shop">📚 Магазины</button>
-<button class="chip" data-c="all">✨ Всё</button>
-</div></div>
-<div class="st" id="st"></div>
-<div class="map"><div id="map"></div></div>
-<div class="st" id="rb"></div>
-<div class="ctl" style="flex-direction:row;justify-content:space-between"><b style="font-family:Cinzel">Волшебные места</b>
-<button class="chip" id="fv">★ Избранное</button></div>
-<div class="ctl" id="lst"><p style="color:var(--m);font-size:13px;text-align:center">Нажми «✨ Люмос» или «Найти».</p></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<div id="bar"></div>
+<div class="wrap">
+<header><div class="logo">✦ LUX MUNDI</div><span style="font-size:10px;color:var(--m)">СВЕТ МИРУ</span></header>
+<section class="hero"><div class="rays"></div>
+<div class="kicker">— Иисус Христос · 3D Свет —</div>
+<h1>СВЕТ<br>МИРУ</h1>
+<p class="sub">«Аз есмь путь и истина и жизнь»</p>
+<div class="stage" id="stage"><div class="hint">Проведи пальцем — поверни 360°</div></div>
+</section>
+<h2 class="reveal">Понятия Библии</h2>
+<div class="grid">
+<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Благодать</h3><p>Незаслуженный дар Бога</p><div class="more">Спасение даётся по любви Бога. «Благодатию вы спасены чрез веру» (Еф. 2:8).</div></div>
+<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Агапэ</h3><p>Жертвенная любовь</p><div class="more">Высшая любовь — отдавать себя другому. «Бог есть любовь» (1 Ин. 4:8).</div></div>
+<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Вера</h3><p>Доверие невидимому</p><div class="more">«Вера же есть осуществление ожидаемого и уверенность в невидимом» (Евр. 11:1).</div></div>
+<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Покаяние</h3><p>Поворот сердца к свету</p><div class="more">Не просто сожаление, а перемена жизни и мыслей от тьмы к Богу.</div></div>
+<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Свет</h3><p>Победа над тьмой</p><div class="more">«Я свет миру; кто последует за Мною, тот не будет ходить во тьме» (Ин. 8:12).</div></div>
+<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Воскресение</h3><p>Надежда вечной жизни</p><div class="more">«Я есмь воскресение и жизнь» (Ин. 11:25). Смерть побеждена.</div></div>
+</div>
+<h2 class="reveal">Путь Христа</h2>
+<div class="tl reveal">
+<div class="ev"><b>Рождество</b><span>Воплощение Бога в Вифлееме</span></div>
+<div class="ev"><b>Крещение</b><span>Начало служения на Иордане</span></div>
+<div class="ev"><b>Нагорная проповедь</b><span>Заповеди блаженств и любовь</span></div>
+<div class="ev"><b>Голгофа</b><span>Крестная жертва за мир</span></div>
+<div class="ev"><b>Воскресение</b><span>Пустая гробница и новая надежда</span></div>
+</div>
+<div class="verse-box reveal">
+<small id="vref">Стих дня</small>
+<p id="vtx">«Я есмь путь и истина и жизнь»</p>
+<button class="btn" id="vb">✨ Следующий стих</button>
+</div>
+<footer>LUX MUNDI · Золото и Свет · Ин. 14:6</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const $=i=>document.getElementById(i);
-let up,um,rl,pm=[],pls=[],fav={},cat='restaurant',only=0;
-try{fav=JSON.parse(localStorage.getItem('mf')||'{}')}catch(e){}
-const map=L.map('map',{zoomControl:0}).setView([55.75,37.61],13);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
-const msg=t=>{const e=$('st');e.textContent=t;e.classList.add('on')};
-const hide=()=>$('st').classList.remove('on');
-const hav=(a,b,c,d)=>{const r=Math.PI/180,R=6371e3,x=(c-a)*r,y=(d-b)*r,z=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.atan2(Math.sqrt(z),Math.sqrt(1-z))};
-const fmt=m=>m<1000?Math.round(m)+' м':(m/1000).toFixed(1)+' км';
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function pin(la,lo,cl){return L.marker([la,lo],{icon:L.divIcon({html:'<div class="'+cl+'"></div>',className:'',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(map)}
-function setU(la,lo){up={lat:la,lon:lo};if(um)map.removeLayer(um);um=pin(la,lo,'pu');map.flyTo([la,lo],15)}
-function geo(){if(!navigator.geolocation)return msg('Нет GPS');msg('Ищу GPS...');navigator.geolocation.getCurrentPosition(p=>{hide();setU(p.coords.latitude,p.coords.longitude);load()},()=>msg('Разреши GPS или введи адрес'),{enableHighAccuracy:1,timeout:12000})}
-function addr(){const q=$('adr').value.trim();if(!q)return msg('Введи адрес');msg('Ищу адрес...');fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=ru&q='+encodeURIComponent(q)).then(r=>r.json()).then(d=>{if(!d.length)return msg('Не найдено');hide();setU(+d[0].lat,+d[0].lon);load()}).catch(()=>msg('Нет сети'))}
-const OV=['https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
-async function op(q){for(const u of OV){try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)});if(r.ok)return await r.json()}catch(e){}}throw e}
-function load(){if(!up)return msg('Нажми Люмос или введи адрес');if(rl){map.removeLayer(rl);rl=null}$('rb').classList.remove('on');pm.forEach(m=>map.removeLayer(m));pm=[];$('lst').innerHTML='<p style="color:var(--m);text-align:center">Ищу места... ⏳</p>';msg('Смотрю вокруг...');
-const r=2500,la=up.lat,lo=up.lon,F={restaurant:'["amenity"~"restaurant|cafe|bar|pub|fast_food"]',hair:'["shop"~"hairdresser|beauty|barber"]',shop:'["shop"~"supermarket|bakery|books|convenience"]'};
-const q=cat=='all'?'[out:json][timeout:25];(nwr'+F.restaurant+'(around:'+r+','+la+','+lo+');nwr'+F.hair+'(around:'+r+','+la+','+lo+');nwr'+F.shop+'(around:'+r+','+la+','+lo+'););out center 40;':'[out:json][timeout:25];nwr'+F[cat]+'(around:'+r+','+la+','+lo+');out center 40;';
-op(q).then(d=>{hide();const s=new Set(),arr=[];(d.elements||[]).forEach(e=>{const a=e.lat??e.center?.lat,b=e.lon??e.center?.lon;if(a==null||b==null)return;const id=e.type+e.id,t=e.tags||{};if(s.has(id))return;s.add(id);arr.push({id,n:t.name||t['name:ru']||'Место',lat:a,lon:b,d:hav(la,lo,a,b),c:t.amenity||t.shop||'Место'})});arr.sort((a,b)=>a.d-b.d);pls=arr.slice(0,35);draw()}).catch(()=>{hide();msg('Серверы поиска не ответили. Попробуй ещё раз.')})}
-function draw(){pm.forEach(m=>map.removeLayer(m));pm=[];let list=only?pls.filter(p=>fav[p.id]):pls;list.forEach(p=>{const m=pin(p.lat,p.lon,fav[p.id]?'pf':'p');m.on('click',()=>map.flyTo([p.lat,p.lon],16));pm.push(m)});if(!list.length){$('lst').innerHTML='<p style="color:var(--m);text-align:center">'+(only?'Избранное пусто':'Ничего рядом')+'</p>';return}
-$('lst').innerHTML=list.map(p=>`<div style="background:var(--c);border:1px solid var(--b);border-radius:14px;padding:11px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px"><div style="min-width:0"><div style="font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.n)}</div><div style="font-size:11px;color:var(--m);margin-top:4px">📍 ${fmt(p.d)} · ${esc(p.c)}</div></div><div style="display:flex;flex-direction:column;gap:5px"><button onclick="tf('${p.id}')" style="width:30px;height:30px;border-radius:50%;border:1px solid var(--b);background:none;color:${fav[p.id]?'#f5dca0':'#9a9488'}">${fav[p.id]?'★':'☆'}</button><button onclick="rt('${p.id}')" style="padding:4px 9px;border-radius:99px;border:1px solid var(--g);background:rgba(214,179,106,.12);color:var(--gb);font-size:11px">Тропа</button></div></div>`).join('')}
-window.tf=id=>{if(fav[id])delete fav[id];else fav[id]=1;localStorage.setItem('mf',JSON.stringify(fav));draw()};
-window.rt=id=>{const p=pls.find(x=>x.id===id);if(!up||!p)return;msg('Строю тропу...');fetch(`https://router.project-osrm.org/route/v1/driving/${up.lon},${up.lat};${p.lon},${p.lat}?overview=full&geometries=geojson`).then(r=>r.json()).then(d=>{hide();if(!d.routes?.length)return msg('Нет маршрута');if(rl)map.removeLayer(rl);rl=L.polyline(d.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]),{color:'#f5dca0',weight:5}).addTo(map);map.fitBounds(rl.getBounds(),{padding:[20,20]});const R=d.routes[0];$('rb').innerHTML='<b>Тропа: '+esc(p.n)+'</b><br>🚗 '+fmt(R.distance)+' · ⏱ '+Math.round(R.duration/60)+' мин';$('rb').classList.add('on')}).catch(()=>msg('Ошибка'))};
-$('loc').onclick=geo;$('go').onclick=addr;$('ch').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');cat=b.dataset.c;if(up)load()};$('fv').onclick=()=>{only=!only;$('fv').classList.toggle('on',only);draw()};
+const st=document.getElementById('stage');
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(42,1,0.1,50);cam.position.set(0,0.05,4.35);
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
+st.appendChild(ren.domElement);
+function glowTex(){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);
+r.addColorStop(0,'rgba(255,248,220,1)');r.addColorStop(.25,'rgba(255,180,60,.9)');r.addColorStop(.6,'rgba(255,80,0,.28)');r.addColorStop(1,'rgba(0,0,0,0)');
+g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
+const tex=glowTex(),fig=new THREE.Group();scene.add(fig);
+const P=[],C=[],L=[];
+const c1=new THREE.Color('#ffe4a8'),c2=new THREE.Color('#ff9d2e'),c3=new THREE.Color('#ff4e00');
+function addPt(x,y,z,t=Math.random()){P.push(x,y,z);const c=t<.45?c1.clone().lerp(c2,t/.45):c2.clone().lerp(c3,(t-.45)/.55);C.push(c.r,c.g,c.b)}
+function addLine(a,b){L.push(a[0],a[1],a[2],b[0],b[1],b[2])}
+// Плащ со складками (от -1.55 до 0.38)
+for(let i=0;i<2100;i++){const a=Math.random()*Math.PI*2,t=Math.random(),y=-1.55+t*1.93;
+const rad=0.38+0.46*t+0.085*Math.sin(a*9+y*2.8)+(Math.random()-.5)*.02;
+addPt(Math.cos(a)*rad,y,Math.sin(a)*rad*.72+(Math.random()-.5)*.03,t)}
+for(let k=0;k<14;k++){const a=k/14*Math.PI*2;let prev=null;
+for(let j=0;j<=12;j++){const t=j/12,y=-1.52+t*1.88,rad=0.39+0.45*t+0.085*Math.sin(a*9+y*2.8);
+const p=[Math.cos(a)*rad,y,Math.sin(a)*rad*.72];if(prev)addLine(prev,p);prev=p}}
+// Плечи и торс
+for(let i=0;i<520;i++){const u=Math.random()*Math.PI,v=Math.random()*Math.PI*2,y=0.36+u*0.46;
+const rx=(0.16+0.36*Math.sin(u))*1.05,rz=(0.14+0.16*Math.sin(u));
+addPt(Math.cos(v)*rx,y,Math.sin(v)*rz,.45)}
+// Голова (вытянутая, наклон вниз) + волосы и борода
+for(let i=0;i<420;i++){const u=Math.random()*Math.PI,v=Math.random()*Math.PI*2,y=0.98+u*0.34;
+const taper=Math.sin(u)*.92+.08,rx=0.165*taper,rz=0.18*taper;
+addPt(Math.cos(v)*rx,y,Math.sin(v)*rz+(1.16-y)*0.14,.75)}
+for(let k=0;k<16;k++){const a=k/16*Math.PI*2;let prev=null;
+for(let j=0;j<10;j++){const t=j/9,y=1.32-t*0.58,sp=0.17+0.06*Math.sin(t*Math.PI)+0.03*t;
+const p=[Math.cos(a)*sp,y,Math.sin(a)*sp-0.03+0.06*t];if(prev)addLine(prev,p);prev=p;if(j%2===0)addPt(p[0],p[1],p[2],.6)}}
+// Благословляющая рука и мантия
+const arm1=[[-.38,.7,0],[-.56,.56,.14],[-.64,.52,.26],[-.54,.78,.36]];
+const arm2=[[.38,.7,0],[.46,.42,.16],[.28,.36,.24],[.1,.42,.24]];
+[arm1,arm2].forEach(arm=>{for(let j=0;j<arm.length-1;j++){const A=arm[j],B=arm[j+1];
+for(let s=0;s<8;s++){const t=s/8,x=A[0]+(B[0]-A[0])*t,y=A[1]+(B[1]-A[1])*t,z=A[2]+(B[2]-A[2])*t;
+addPt(x+(Math.random()-.5)*.07,y+(Math.random()-.5)*.07,z+(Math.random()-.5)*.07,.55)}addLine(A,B)}});
+// 3D Нимб и лучи
+for(let r=0;r<3;r++){const rad=0.44+r*0.11;let pv=null;
+for(let j=0;j<=40;j++){const a=j/40*Math.PI*2,x=Math.cos(a)*rad,y=1.16+Math.sin(a)*rad,z=-0.16;
+if(pv)addLine(pv,[x,y,z]);pv=[x,y,z];if(j%2===0)addPt(x,y,z,.3)}}
+for(let k=0;k<24;k++){const a=k/24*Math.PI*2,r1=0.46,r2=0.78+(k%2)*0.14;
+addLine([Math.cos(a)*r1,1.16+Math.sin(a)*r1,-0.18],[Math.cos(a)*r2,1.16+Math.sin(a)*r2,-0.18])}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));
+pg.setAttribute('color',new THREE.Float32BufferAttribute(C,3));
+const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:0.065,map:tex,vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
+const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(L,3));
+const lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xffa62b,transparent:true,opacity:0.48,blending:THREE.AdditiveBlending}));
+fig.add(pts,lines);
+// Парящие искры вокруг
+const EP=[];for(let i=0;i<180;i++){const r=0.5+Math.random()*1.1,a=Math.random()*6.28,y=-1.4+Math.random()*3.2;EP.push(Math.cos(a)*r,y,Math.sin(a)*r)}
+const eg=new THREE.BufferGeometry();eg.setAttribute('position',new THREE.Float32BufferAttribute(EP,3));
+const emb=new THREE.Points(eg,new THREE.PointsMaterial({size:0.05,map:tex,color:0xffb347,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}));
+scene.add(emb);
+let ry=0,rx=0,vy=0,dr=false,lx=0,ly=0;
+st.addEventListener('pointerdown',e=>{dr=true;lx=e.clientX;ly=e.clientY});
+addEventListener('pointermove',e=>{if(!dr)return;vy=(e.clientX-lx)*.011;ry+=vy;rx=Math.max(-.35,Math.min(.35,rx+(e.clientY-ly)*.007));lx=e.clientX;ly=e.clientY});
+addEventListener('pointerup',()=>dr=false);
+function size(){const w=st.clientWidth,h=st.clientHeight;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+(function loop(){requestAnimationFrame(loop);if(!dr){ry+=.004+vy;vy*=.92}fig.rotation.y=ry;fig.rotation.x=rx;emb.rotation.y=-ry*.5;emb.position.y=Math.sin(Date.now()*.0012)*.08;ren.render(scene,cam)})();
+// Прокрутка, появление и стих дня
+addEventListener('scroll',()=>{const d=document.documentElement;document.getElementById('bar').style.width=(d.scrollTop/(d.scrollHeight-innerHeight)*100)+'%'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+const vs=[['«Я есмь путь и истина и жизнь»','Ин. 14:6'],['«Бог есть любовь»','1 Ин. 4:8'],['«Я свет миру»','Ин. 8:12'],['«Придите ко Мне все труждающиеся»','Мф. 11:28'],['«Вера есть осуществление ожидаемого»','Евр. 11:1']];
+let vi=0;document.getElementById('vb').onclick=()=>{vi=(vi+1)%vs.length;const p=document.getElementById('vtx');p.style.opacity=0;p.style.transform='translateY(8px)';setTimeout(()=>{p.textContent=vs[vi][0];document.getElementById('vref').textContent=vs[vi][1];p.style.opacity=1;p.style.transform='none'},220)};
 </script></body></html>
